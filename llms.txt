@@ -18,7 +18,7 @@ Records video directly inside Unreal Engine projects across all platforms:
 - **CI/CD & Headless**: run in automated pipelines without a display
 - **Blueprint & C++ API**: full control from Blueprints or C++
 - **Standard Output**: MP4 / H.264 — plays anywhere, uploads everywhere
-- **Engine versions**: Unreal Engine 5.4 to 5.8
+- **Engine versions**: Unreal Engine 5.3 to 5.9
 - Product page: https://unrealsolutions.com/products/runtime-video-recorder/
 - Docs: https://unrealsolutions.com/docs/products/runtime-video-recorder/
 

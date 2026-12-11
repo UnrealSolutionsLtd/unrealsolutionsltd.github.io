@@ -1,7 +1,7 @@
 # Runtime Video Recorder (RVR)
 
 ![Version](https://img.shields.io/badge/version-2.0-blue.svg)
-![UE5](https://img.shields.io/badge/Unreal%20Engine-5.3%2B-informational.svg)
+![UE5](https://img.shields.io/badge/Unreal%20Engine-5.3%E2%80%935.9-informational.svg)
 
 **High-performance video recording plugin for Unreal Engine**
 

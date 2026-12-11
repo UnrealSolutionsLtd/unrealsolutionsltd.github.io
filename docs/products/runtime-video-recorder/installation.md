@@ -11,7 +11,7 @@ See the [licensing page](https://unrealsolutions.com) for the full comparison.
 
 ## Supported Versions & Platforms
 
-- **Unreal Engine:** 5.4 - 5.8
+- **Unreal Engine:** 5.3 - 5.9
 - **Platforms:** Windows, MacOS, iOS, tvOS, Linux, Android, Oculus / Meta Quest
 
 ## Step 1 - Install the Plugin
@@ -121,7 +121,7 @@ PublicDependencyModuleNames.AddRange(new string[] {
 | Problem | Solution |
 |---------|----------|
 | Plugin doesn't appear in Plugins list | Verify the folder is in the correct location and contains the `.uplugin` file. Regenerate project files. |
-| Compilation errors | Ensure UE 5.4-5.8. Delete `Intermediate` and `Binaries` folders, then regenerate project files. |
+| Compilation errors | Ensure UE 5.3-5.9. Delete `Intermediate` and `Binaries` folders, then regenerate project files. |
 | Module not found error | Add `"RuntimeVideoRecorder"` to your `.Build.cs` (see above). |
 | Android build fails | Verify Unreal Engine Android environment |
 

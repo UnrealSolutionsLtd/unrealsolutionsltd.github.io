@@ -1,5 +1,7 @@
-/* Capture graph: interactive Blueprint-style infographic for the RVR landing page.
- * Renders into #capture-graph. Pin names and C++ calls match RuntimeVideoRecorder.h.
+/* Capture viewport: Unreal-style 3D viewport infographic for the RVR landing page.
+ * This file builds the UI shell, tabs, Blueprint node and captions.
+ * capture-viewport.js (ES module, Three.js) renders the 3D scene into .cg-3d and listens for 'cg:tab'.
+ * Pin names and C++ calls match RuntimeVideoRecorder.h.
  */
 (function () {
   'use strict';
@@ -9,7 +11,6 @@
 
   var DOCS = '/docs/products/runtime-video-recorder/';
 
-  // Pin colors follow Unreal's Blueprint defaults.
   var PIN = {
     exec: '#ffffff', bool: '#a30000', int: '#1fe0a6', float: '#9ee34a',
     string: '#f218c9', object: '#00a8f4', struct: '#1f6ed4', enumv: '#0a8a7a'
@@ -171,238 +172,84 @@
     }
   ];
 
-  // ---------- helpers ----------
+
   function esc(s) {
     return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
   }
-
-  function pinDot(type, connected, id) {
+  function pinDot(type, connected) {
     var c = PIN[type] || '#888';
-    var idAttr = id ? ' data-pin="' + id + '"' : '';
     if (type === 'exec') {
-      return '<svg class="cg-pin" width="12" height="12" viewBox="0 0 12 12"' + idAttr + '><path d="M1 1h5l5 5-5 5H1z" fill="' + (connected ? c : 'none') + '" stroke="' + c + '" stroke-width="1.4"/></svg>';
+      return '<svg class="cg-pin" width="11" height="11" viewBox="0 0 12 12"><path d="M1 1h5l5 5-5 5H1z" fill="' + (connected ? c : 'none') + '" stroke="' + c + '" stroke-width="1.4"/></svg>';
     }
-    return '<svg class="cg-pin" width="12" height="12" viewBox="0 0 12 12"' + idAttr + '><circle cx="6" cy="6" r="4.2" fill="' + (connected ? c : 'none') + '" stroke="' + c + '" stroke-width="1.6"/></svg>';
+    return '<svg class="cg-pin" width="11" height="11" viewBox="0 0 12 12"><circle cx="6" cy="6" r="4.2" fill="' + (connected ? c : 'none') + '" stroke="' + c + '" stroke-width="1.6"/></svg>';
   }
-
   function pinValue(type, v) {
     if (v === null || v === undefined) return '';
-    if (type === 'bool') {
-      return '<span class="cg-check' + (v ? ' on' : '') + '">' + (v ? '&#10003;' : '') + '</span>';
-    }
+    if (type === 'bool') return '<span class="cg-check' + (v ? ' on' : '') + '">' + (v ? '&#10003;' : '') + '</span>';
     return '<span class="cg-val">' + esc(v) + '</span>';
   }
 
-  // ---------- mini scene renderer (SVG 320x180) ----------
-  var PAL = {
-    lit: { sky1: '#4f74a0', sky2: '#c5d3e2', f1: '#6c727b', f2: '#33373d', top: '#f2a964', front: '#d9822b', side: '#9e5718', s1: '#9ff3e8', s2: '#0f766e', ch: '#c9ccd6', head: '#e7e9ef', sh: 'rgba(0,0,0,.35)' },
-    depth: { sky1: '#f2f2f2', sky2: '#f2f2f2', f1: '#a9a9a9', f2: '#1c1c1c', top: '#5a5a5a', front: '#4c4c4c', side: '#555', s1: '#7a7a7a', s2: '#6a6a6a', ch: '#606060', head: '#636363', sh: 'rgba(0,0,0,0)' },
-    normal: { sky1: '#000', sky2: '#000', f1: '#8080ff', f2: '#8080ff', top: '#8080ff', front: '#ff8a80', side: '#80ff8a', s1: '#b3a6ff', s2: '#ff9a7a', ch: '#ff8f86', head: '#a99bff', sh: 'rgba(0,0,0,0)' },
-    mask: { sky1: '#000', sky2: '#000', f1: '#1e1e44', f2: '#1e1e44', top: '#ff3b3b', front: '#ff3b3b', side: '#ff3b3b', s1: '#36e06a', s2: '#36e06a', ch: '#3b7bff', head: '#3b7bff', sh: 'rgba(0,0,0,0)' }
-  };
-  var uid = 0;
-  function scene(palName, opts) {
-    opts = opts || {};
-    var p = PAL[palName], k = 'cgs' + (uid++);
-    var tx = opts.dx || 0;
-    return '' +
-      '<defs>' +
-      '<linearGradient id="' + k + 'sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="' + p.sky1 + '"/><stop offset="1" stop-color="' + p.sky2 + '"/></linearGradient>' +
-      '<linearGradient id="' + k + 'fl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="' + p.f1 + '"/><stop offset="1" stop-color="' + p.f2 + '"/></linearGradient>' +
-      '<radialGradient id="' + k + 'sp" cx=".35" cy=".3" r=".75"><stop offset="0" stop-color="' + p.s1 + '"/><stop offset="1" stop-color="' + p.s2 + '"/></radialGradient>' +
-      '</defs>' +
-      '<rect width="320" height="104" fill="url(#' + k + 'sky)"/>' +
-      '<rect y="104" width="320" height="76" fill="url(#' + k + 'fl)"/>' +
-      '<g transform="translate(' + tx + ',0)">' +
-      '<ellipse cx="102" cy="142" rx="50" ry="8" fill="' + p.sh + '"/>' +
-      '<polygon points="60,92 82,76 142,76 120,92" fill="' + p.top + '"/>' +
-      '<rect x="60" y="92" width="60" height="48" fill="' + p.front + '"/>' +
-      '<polygon points="120,92 142,76 142,124 120,140" fill="' + p.side + '"/>' +
-      '<ellipse cx="176" cy="133" rx="16" ry="5" fill="' + p.sh + '"/>' +
-      '<rect x="167" y="84" width="18" height="48" rx="9" fill="' + p.ch + '"/>' +
-      '<circle cx="176" cy="76" r="9" fill="' + p.head + '"/>' +
-      '<ellipse cx="236" cy="143" rx="30" ry="6" fill="' + p.sh + '"/>' +
-      '<circle cx="236" cy="115" r="28" fill="url(#' + k + 'sp)"/>' +
-      '</g>';
-  }
+  // ---------- shell (built once; the 3D canvas lives in .cg-3d) ----------
+  var tabBar = root.querySelector('.cg-tabs');
+  var stage = root.querySelector('.cg-stage');
+  stage.innerHTML = '' +
+    '<div class="cg-vp">' +
+      '<div class="cg-3d" aria-label="Unreal Engine style viewport showing RVR cameras" role="img"></div>' +
+      '<div class="cg-pips"></div>' +
+      '<div class="cg-tb cg-tb-l"><span class="cg-ico">&#9776;</span><span>Perspective</span><span>Lit</span><span>Show</span></div>' +
+      '<div class="cg-tb cg-tb-r"><span>&#8982; 10</span><span>&#8737; 10&deg;</span><span>&#10530; 0.25</span><span>&#9635; 4</span></div>' +
+      '<svg class="cg-axis" width="54" height="54" viewBox="0 0 54 54" aria-hidden="true"><line x1="12" y1="42" x2="40" y2="42" stroke="#e23b3b" stroke-width="2.5"/><line x1="12" y1="42" x2="26" y2="30" stroke="#5fd35f" stroke-width="2.5"/><line x1="12" y1="42" x2="12" y2="14" stroke="#3b82f6" stroke-width="2.5"/><text x="43" y="46" fill="#e23b3b" font-size="10" font-family="monospace">X</text><text x="27" y="28" fill="#5fd35f" font-size="10" font-family="monospace">Y</text><text x="8" y="11" fill="#3b82f6" font-size="10" font-family="monospace">Z</text></svg>' +
+      '<div class="cg-status"><span class="cg-lvl">Lvl_RVR_Demo</span><span class="cg-hint">Drag to orbit</span></div>' +
+      '<div class="cg-nodehost"></div>' +
+    '</div>' +
+    '<div class="cg-enc"></div>' +
+    '<div class="cg-caption"></div>' +
+    '<pre class="cg-code" hidden><code></code></pre>';
 
-  function viewfinder(t) {
-    var s = t.scene, inner = '';
-    if (s === 'simulation') {
-      var tiles = [['lit', 'Lit'], ['depth', 'Scene Depth'], ['normal', 'World Normal'], ['mask', 'Object Mask']];
-      tiles.forEach(function (tile, i) {
-        var x = (i % 2) * 160, y = Math.floor(i / 2) * 90;
-        inner += '<svg x="' + x + '" y="' + y + '" width="160" height="90" viewBox="0 0 320 180">' + scene(tile[0]) + '</svg>' +
-          '<rect x="' + (x + 4) + '" y="' + (y + 4) + '" width="' + (tile[1].length * 5.4 + 8) + '" height="13" rx="2" fill="rgba(0,0,0,.6)"/>' +
-          '<text x="' + (x + 8) + '" y="' + (y + 13.5) + '" font-size="9" fill="#fff" font-family="ui-monospace,monospace">' + tile[1] + '</text>';
-      });
-      inner += '<line x1="160" y1="0" x2="160" y2="180" stroke="#000" stroke-width="2"/><line x1="0" y1="90" x2="320" y2="90" stroke="#000" stroke-width="2"/>';
-    } else if (s === 'ar') {
-      inner = '<rect width="320" height="180" fill="#15171b"/>' +
-        '<rect x="118" y="6" width="84" height="168" rx="12" fill="#0b0c0e" stroke="#555" stroke-width="2"/>' +
-        '<svg x="123" y="14" width="74" height="152" viewBox="0 0 74 152">' +
-        '<rect width="74" height="90" fill="#cdb79a"/><rect y="90" width="74" height="62" fill="#7a5b3f"/>' +
-        '<rect x="6" y="20" width="22" height="30" fill="#e9dcc6" stroke="#a88f70"/>' +
-        '<polygon points="22,92 32,84 56,84 46,92" fill="#f2a964"/><rect x="22" y="92" width="24" height="22" fill="#d9822b"/><polygon points="46,92 56,84 56,106 46,114" fill="#9e5718"/>' +
-        '<ellipse cx="38" cy="118" rx="20" ry="4" fill="rgba(0,0,0,.35)"/>' +
-        '</svg>';
-    } else {
-      inner = scene('lit', { dx: s === 'training' ? -10 : 0 });
-    }
-
-    // overlays
-    if (s === 'gameplay') {
-      inner += '<rect x="10" y="10" width="70" height="7" rx="2" fill="rgba(0,0,0,.5)"/><rect x="11" y="11" width="48" height="5" rx="1" fill="#ef4444"/>' +
-        '<g stroke="#fff" stroke-width="1.5" opacity=".9"><line x1="160" y1="84" x2="160" y2="92"/><line x1="160" y1="102" x2="160" y2="110"/><line x1="147" y1="97" x2="155" y2="97"/><line x1="165" y1="97" x2="173" y2="97"/></g>' +
-        '<rect x="10" y="160" width="300" height="10" rx="3" fill="rgba(0,0,0,.55)"/><rect class="cg-buffer" x="11" y="161" width="298" height="8" rx="2" fill="#6366f1"/>' +
-        '<text x="14" y="157" font-size="9" fill="#fff" font-family="ui-monospace,monospace">LAST 30 s IN MEMORY</text>';
-    } else if (s === 'capture') {
-      inner += '<g stroke="rgba(255,255,255,.35)" stroke-width="1"><line x1="107" y1="0" x2="107" y2="180"/><line x1="213" y1="0" x2="213" y2="180"/><line x1="0" y1="60" x2="320" y2="60"/><line x1="0" y1="120" x2="320" y2="120"/></g>' +
-        '<rect x="226" y="8" width="86" height="14" rx="2" fill="rgba(0,0,0,.6)"/><text x="231" y="18.5" font-size="9" fill="#fff" font-family="ui-monospace,monospace">4K  60 fps LOCK</text>';
-    } else if (s === 'training') {
-      inner += '<rect x="8" y="8" width="96" height="14" rx="2" fill="rgba(0,0,0,.6)"/><text x="13" y="18.5" font-size="9" fill="#fff" font-family="ui-monospace,monospace">RT_Instructor</text>' +
-        '<rect x="228" y="8" width="84" height="14" rx="2" fill="rgba(0,0,0,.6)"/><text x="233" y="18.5" font-size="9" fill="#fff" font-family="ui-monospace,monospace">00:12:47:03</text>' +
-        '<circle cx="176" cy="76" r="15" fill="none" stroke="#facc15" stroke-width="1.5" stroke-dasharray="3 2"/>' +
-        '<text x="194" y="64" font-size="8" fill="#facc15" font-family="ui-monospace,monospace">TRAINEE</text>';
-    } else if (s === 'previz') {
-      inner += '<rect width="320" height="23" fill="#000"/><rect y="157" width="320" height="23" fill="#000"/>' +
-        '<g stroke="#f59e0b" stroke-width="1" fill="none" opacity=".8"><path d="M14 30v-6h6M306 30v-6h-6M14 150v6h6M306 150v6h-6"/></g>' +
-        '<text x="8" y="15" font-size="9" fill="#e5e7eb" font-family="ui-monospace,monospace">SQ010 SH020  TAKE 3</text>' +
-        '<text x="200" y="172" font-size="9" fill="#e5e7eb" font-family="ui-monospace,monospace">35mm  f/2.8  24 fps</text>';
-    }
-    if (s !== 'simulation') {
-      inner += '<g class="cg-rec"><circle cx="' + (s === 'capture' || s === 'training' ? 16 : 300) + '" cy="' + (s === 'gameplay' ? 26 : (s === 'previz' ? 36 : (s === 'ar' ? 20 : 34))) + '" r="4" fill="#ef4444"/></g>';
-    }
-    return '<svg class="cg-vf" viewBox="0 0 320 180" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Example of the recorded frame">' + inner + '</svg>';
-  }
-
-  // ---------- render ----------
-  function sourceIcon(kind) {
-    if (kind === 'viewport') return '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="14" rx="2"/><path d="M8 21h8"/></svg>';
-    if (kind === 'rt') return '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg>';
-    if (kind === 'multi') return '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="8" height="8"/><rect x="13" y="3" width="8" height="8"/><rect x="3" y="13" width="8" height="8"/><rect x="13" y="13" width="8" height="8"/></svg>';
-    return '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 10l5-3v10l-5-3z"/><rect x="2" y="6" width="13" height="12" rx="2"/></svg>';
-  }
+  var nodeHost = stage.querySelector('.cg-nodehost');
+  var encEl = stage.querySelector('.cg-enc');
+  var capEl = stage.querySelector('.cg-caption');
+  var codeEl = stage.querySelector('.cg-code');
 
   function render(t) {
-    var hasSource = t.source.kind !== 'viewport';
-    var pinsHtml = t.pins.map(function (p, i) {
+    var pinsHtml = t.pins.map(function (p) {
       var connected = !!p[3];
       var wrap = typeof p[2] === 'string' && p[2].length > 12 && p[0].length > 12;
-      return '<div class="cg-row' + (wrap ? ' cg-wrap' : '') + '">' + pinDot(p[1], connected, connected ? 'src-in' : null) +
+      return '<div class="cg-row' + (wrap ? ' cg-wrap' : '') + '">' + pinDot(p[1], connected) +
         '<span class="cg-pinname">' + esc(p[0]) + '</span>' + pinValue(p[1], p[2]) + '</div>';
     }).join('');
+    nodeHost.innerHTML = '' +
+      '<div class="cg-node cg-fn">' +
+        '<div class="cg-head cg-head-fn"><span class="cg-f">f</span>' + esc(t.fn) + '<span class="cg-target">Target is Runtime Video Recorder &middot; ' + esc(t.trigger) + '</span></div>' +
+        '<div class="cg-body">' + pinsHtml + '</div>' +
+      '</div>';
 
-    var platHtml = PLATFORMS.map(function (pl) {
+    encEl.innerHTML = '<span class="cg-enc-label">H.264, native encoder:</span>' + PLATFORMS.map(function (pl) {
       var on = t.platforms.indexOf(pl.id) !== -1;
-      return '<div class="cg-plat' + (on ? ' on' : '') + '"><span class="cg-led"></span><span class="cg-platname">' + pl.name + '</span><span class="cg-api">' + pl.api + '</span></div>';
-    }).join('');
+      return '<span class="cg-encchip' + (on ? ' on' : '') + '"><span class="cg-led"></span>' + pl.name + ' <em>' + pl.api + '</em></span>';
+    }).join('') + '<span class="cg-enc-note">No FFmpeg. No extra DLLs.</span>';
 
-    var html = '' +
-      '<div class="cg-graph">' +
-      '<svg class="cg-wires" aria-hidden="true"></svg>' +
-      // column 1
-      '<div class="cg-col">' +
-      '<p class="cg-colhead">Trigger &amp; source</p>' +
-      '<div class="cg-node cg-event"><div class="cg-head cg-head-event"><span class="cg-diamond"></span>' + esc(t.trigger) + '</div>' +
-      '<div class="cg-body"><div class="cg-row cg-right"><span class="cg-pinname"></span>' + pinDot('exec', true, 'ev-out') + '</div></div></div>' +
-      '<div class="cg-node cg-var' + (hasSource ? '' : ' cg-implicit') + '"><div class="cg-varbody">' +
-      '<span class="cg-srcicon">' + sourceIcon(t.source.kind) + '</span>' +
-      '<span class="cg-vartext"><span class="cg-vartitle">' + esc(t.source.title) + '</span><span class="cg-varsub">' + esc(t.source.sub) + '</span></span>' +
-      (hasSource ? pinDot(t.source.kind === 'rt' ? 'object' : 'object', true, 'src-out') : '') +
-      '</div></div>' +
-      '</div>' +
-      // column 2
-      '<div class="cg-col">' +
-      '<p class="cg-colhead">Blueprint node</p>' +
-      '<div class="cg-node cg-fn"><div class="cg-head cg-head-fn"><span class="cg-f">f</span>' + esc(t.fn) +
-      '<span class="cg-target">Target is Runtime Video Recorder</span></div>' +
-      '<div class="cg-body cg-fnbody">' +
-      '<div class="cg-fnleft">' +
-      '<div class="cg-row">' + pinDot('exec', true, 'fn-in') + '<span class="cg-pinname"></span></div>' +
-      pinsHtml + '</div>' +
-      '<div class="cg-fnright">' +
-      '<div class="cg-row cg-right">' + pinDot('exec', true, 'fn-out') + '</div>' +
-      '<div class="cg-row cg-right"><span class="cg-pinname">Return Value</span>' + pinDot('bool', false) + '</div>' +
-      '</div></div></div>' +
-      '</div>' +
-      // column 3
-      '<div class="cg-col">' +
-      '<p class="cg-colhead">Under the hood</p>' +
-      '<div class="cg-node cg-enc"><div class="cg-head cg-head-enc">' + pinDot('exec', true, 'enc-in') + 'H.264 encoder' + pinDot('exec', true, 'enc-out') + '</div>' +
-      '<div class="cg-body">' + platHtml + '<p class="cg-encnote">Native platform encoder. No FFmpeg, no extra DLLs.</p></div></div>' +
-      '</div>' +
-      // column 4
-      '<div class="cg-col">' +
-      '<p class="cg-colhead">What you get</p>' +
-      '<div class="cg-node cg-out"><div class="cg-head cg-head-out">' + pinDot('exec', true, 'out-in') + 'MP4 file</div>' +
-      '<div class="cg-body">' + viewfinder(t) +
-      '<p class="cg-file">' + esc(t.file) + '</p><p class="cg-extra">' + esc(t.extra) + '</p></div></div>' +
-      '</div>' +
-      '</div>' +
-      // caption
-      '<div class="cg-caption">' +
+    capEl.innerHTML = '' +
       '<div><h3>' + esc(t.title) + '</h3><p>' + esc(t.body) + '</p>' +
       '<p class="cg-who">Who uses it: ' + esc(t.who) + '</p></div>' +
       '<div class="cg-actions">' +
       '<button type="button" class="cg-codebtn" aria-expanded="false">Show C++</button>' +
       '<a class="cg-doclink" href="' + DOCS + t.doc[0] + '">' + esc(t.doc[1]) + ' &rarr;</a>' +
-      '</div></div>' +
-      '<pre class="cg-code" hidden><code>' + esc(t.cpp.join('\n')) + '</code></pre>';
-
-    stage.innerHTML = html;
-    stage.querySelector('.cg-codebtn').addEventListener('click', function () {
-      var pre = stage.querySelector('.cg-code');
-      pre.hidden = !pre.hidden;
-      this.textContent = pre.hidden ? 'Show C++' : 'Hide C++';
-      this.setAttribute('aria-expanded', String(!pre.hidden));
+      '</div>';
+    codeEl.querySelector('code').textContent = t.cpp.join('\n');
+    codeEl.hidden = true;
+    capEl.querySelector('.cg-codebtn').addEventListener('click', function () {
+      codeEl.hidden = !codeEl.hidden;
+      this.textContent = codeEl.hidden ? 'Show C++' : 'Hide C++';
+      this.setAttribute('aria-expanded', String(!codeEl.hidden));
     });
-    drawWires();
-  }
 
-  // ---------- wires ----------
-  function center(el, box) {
-    var r = el.getBoundingClientRect();
-    return { x: r.left + r.width / 2 - box.left, y: r.top + r.height / 2 - box.top };
-  }
-  function curve(a, b) {
-    var dx = Math.max(40, Math.abs(b.x - a.x) * 0.5);
-    return 'M' + a.x + ' ' + a.y + ' C' + (a.x + dx) + ' ' + a.y + ' ' + (b.x - dx) + ' ' + b.y + ' ' + b.x + ' ' + b.y;
-  }
-  function drawWires() {
-    var graph = stage.querySelector('.cg-graph');
-    var svg = stage.querySelector('.cg-wires');
-    if (!graph || !svg) return;
-    if (graph.clientWidth < 1000) { svg.innerHTML = ''; return; }
-    var box = graph.getBoundingClientRect();
-    var w = graph.clientWidth, h = graph.clientHeight;
-    box = { left: box.left + graph.clientLeft, top: box.top + graph.clientTop };
-    svg.setAttribute('width', w);
-    svg.setAttribute('height', h);
-    svg.setAttribute('viewBox', '0 0 ' + w + ' ' + h);
-    function q(id) { return stage.querySelector('[data-pin="' + id + '"]'); }
-    var links = [
-      ['ev-out', 'fn-in', PIN.exec, 'exec'],
-      ['src-out', 'src-in', PIN.object, 'data'],
-      ['fn-out', 'enc-in', PIN.exec, 'exec'],
-      ['enc-out', 'out-in', PIN.exec, 'exec']
-    ];
-    var out = '';
-    links.forEach(function (l) {
-      var a = q(l[0]), b = q(l[1]);
-      if (!a || !b) return;
-      var d = curve(center(a, box), center(b, box));
-      out += '<path d="' + d + '" stroke="' + l[2] + '" stroke-width="' + (l[3] === 'exec' ? 2.6 : 2.2) + '" fill="none" opacity=".85"/>' +
-        '<path class="cg-flow" d="' + d + '" stroke="' + (l[3] === 'exec' ? '#a5b4fc' : '#7dd3fc') + '" stroke-width="2.6" fill="none"/>';
-    });
-    svg.innerHTML = out;
+    window.__cgTab = t.id;
+    window.dispatchEvent(new CustomEvent('cg:tab', { detail: { id: t.id } }));
   }
 
   // ---------- tabs ----------
-  var tabBar = root.querySelector('.cg-tabs');
-  var stage = root.querySelector('.cg-stage');
   var current = null;
-
   TABS.forEach(function (t) {
     var b = document.createElement('button');
     b.type = 'button';
@@ -429,18 +276,10 @@
     }
   }
 
-  // Hero tiles and other links can open a tab: <a href="#capture-graph" data-cg-tab="ar">
   document.addEventListener('click', function (e) {
     var a = e.target.closest && e.target.closest('[data-cg-tab]');
     if (a) select(a.getAttribute('data-cg-tab'), true);
   });
-
-  var resizeTimer;
-  window.addEventListener('resize', function () {
-    clearTimeout(resizeTimer);
-    resizeTimer = setTimeout(drawWires, 80);
-  });
-  if (document.fonts && document.fonts.ready) document.fonts.ready.then(drawWires);
 
   var fromHash = (location.hash.match(/^#capture-graph-(\w+)/) || [])[1];
   select(fromHash || 'gameplay', false);
