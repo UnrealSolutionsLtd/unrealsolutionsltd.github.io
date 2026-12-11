@@ -443,12 +443,11 @@
             <h1 class="text-2xl sm:text-4xl lg:text-5xl font-bold tracking-tight mb-3">
               <span class="bg-gradient-to-r from-blue-400 to-indigo-400 bg-clip-text text-transparent">Runtime Video Recorder</span><br>
             </h1>
-            <p class="text-xl sm:text-3xl font-semibold text-white max-w-3xl mx-auto mb-4">
-              Every bug report arrives with the last 60 seconds of video.
+            <p class="text-xl sm:text-3xl font-semibold text-white max-w-3xl mx-auto mb-3">
+              Record video inside your shipped Unreal app.
             </p>
             <p class="text-base sm:text-lg text-gray-400 max-w-2xl mx-auto mb-5">
-              One bug button in your Unreal Engine game. Works on desktop, mobile, and VR. Hardware-accelerated encoding. Zero dependencies.
-              <a href="/docs/products/runtime-video-recorder/how-to/bug-report-button" class="text-indigo-400 hover:text-indigo-300 underline whitespace-nowrap">See how &rarr;</a>
+              Any platform. No OBS, no editor.
             </p>
 
             <!-- CTAs -->
@@ -474,6 +473,22 @@
                   <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
                 </svg>
                 Watch Demo
+              </a>
+            </div>
+
+            <!-- Three use-case tiles -->
+            <div class="grid sm:grid-cols-3 gap-3 max-w-4xl mx-auto mb-8 text-left">
+              <a href="#capture-graph" data-cg-tab="gameplay" class="hero-tile group block rounded-xl border border-gray-700/60 bg-gray-800/40 p-4 hover:border-indigo-400/60 hover:bg-gray-800/70 transition-colors">
+                <p class="text-xs font-semibold uppercase tracking-wider text-indigo-300 mb-1">In-game clips &amp; replay</p>
+                <p class="text-sm text-gray-300">Players press a button and keep the last 30 seconds. Saved as MP4.</p>
+              </a>
+              <a href="#capture-graph" data-cg-tab="ar" class="hero-tile group block rounded-xl border border-gray-700/60 bg-gray-800/40 p-4 hover:border-indigo-400/60 hover:bg-gray-800/70 transition-colors">
+                <p class="text-xs font-semibold uppercase tracking-wider text-indigo-300 mb-1">VR &amp; mobile</p>
+                <p class="text-sm text-gray-300">Hardware encoding on Quest, Android and iOS. Runs on the device, offline.</p>
+              </a>
+              <a href="/docs/products/runtime-video-recorder/how-to/bug-report-button" class="hero-tile group block rounded-xl border border-gray-700/60 bg-gray-800/40 p-4 hover:border-indigo-400/60 hover:bg-gray-800/70 transition-colors">
+                <p class="text-xs font-semibold uppercase tracking-wider text-indigo-300 mb-1">Studio QA</p>
+                <p class="text-sm text-gray-300">Every bug report arrives with the last 60 seconds of video.</p>
               </a>
             </div>
 
@@ -520,6 +535,93 @@
           </div>
         </div>
       </div>
+
+      <!-- Capture graph: interactive infographic -->
+      <section id="capture-graph" class="py-12 border-t border-gray-800 scroll-mt-20">
+        <div class="mx-auto max-w-7xl px-4 lg:px-8">
+          <div class="text-center mb-6">
+            <h2 class="text-3xl font-bold tracking-tight text-white sm:text-4xl mb-3">Any camera. Any render target.</h2>
+            <p class="text-gray-400 max-w-2xl mx-auto">Pick a use case. See what RVR records, the node you call, and the file you get.</p>
+          </div>
+          <div class="cg-tabs" role="tablist" aria-label="Use cases"></div>
+          <div class="cg-stage"></div>
+        </div>
+      </section>
+      <style>
+        .cg-tabs{display:flex;flex-wrap:wrap;justify-content:center;gap:.5rem;margin-bottom:1rem}
+        .cg-tabs .cg-tab{padding:.45rem .95rem;border-radius:9999px;border:1px solid #374151;background:#111827;color:#d1d5db;font-size:.875rem;font-weight:500;transition:all .15s}
+        .cg-tabs .cg-tab:hover{border-color:#6366f1;color:#fff}
+        .cg-tabs .cg-tab.active{background:#4f46e5;border-color:#6366f1;color:#fff}
+        .cg-graph{position:relative;display:grid;gap:1.25rem;padding:1.25rem;border-radius:14px;border:1px solid #2a2e35;
+          background-color:#1c1e22;
+          background-image:linear-gradient(#2a2d33 1px,transparent 1px),linear-gradient(90deg,#2a2d33 1px,transparent 1px),linear-gradient(#222429 1px,transparent 1px),linear-gradient(90deg,#222429 1px,transparent 1px);
+          background-size:128px 128px,128px 128px,16px 16px,16px 16px}
+        .cg-stage{container-type:inline-size}
+        @container (min-width:640px){.cg-graph{grid-template-columns:1fr 1fr}}
+        @container (min-width:1000px){.cg-graph{grid-template-columns:170px minmax(320px,1.6fr) 180px minmax(220px,1fr);gap:2rem;align-items:start;padding:1.5rem}}
+        .cg-wires{position:absolute;inset:0;pointer-events:none;z-index:1;overflow:visible}
+        .cg-flow{stroke-dasharray:6 18;animation:cgflow 1.1s linear infinite;opacity:.9}
+        @keyframes cgflow{to{stroke-dashoffset:-24}}
+        @media(prefers-reduced-motion:reduce){.cg-flow{animation:none;opacity:0}.cg-buffer{animation:none!important}}
+        .cg-col{position:relative;z-index:2;display:flex;flex-direction:column;gap:1rem}
+        .cg-colhead{font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;color:#8b93a1;font-weight:600}
+        .cg-node{background:rgba(14,15,17,.93);border:1px solid #000;border-radius:7px;box-shadow:0 6px 18px rgba(0,0,0,.45);font-size:.78rem;color:#e5e7eb;overflow:hidden}
+        .cg-head{display:flex;align-items:center;gap:.45rem;padding:.4rem .6rem;font-weight:600;color:#fff;position:relative}
+        .cg-head-event{background:linear-gradient(90deg,#8f1d1d,#4a1212)}
+        .cg-head-fn{background:linear-gradient(90deg,#2f5f99,#1b3556);flex-wrap:wrap}
+        .cg-head-enc{background:linear-gradient(90deg,#4b4f57,#2c2f35);justify-content:space-between}
+        .cg-head-out{background:linear-gradient(90deg,#5b3a91,#33215a)}
+        .cg-diamond{width:8px;height:8px;background:#fff;transform:rotate(45deg);opacity:.85}
+        .cg-f{font-family:Georgia,serif;font-style:italic;font-weight:700;color:#93c5fd}
+        .cg-target{flex-basis:100%;font-size:.65rem;font-weight:400;color:#bcd0ea;margin-left:1.1rem}
+        .cg-body{padding:.45rem .6rem .55rem}
+        .cg-row{display:flex;align-items:center;gap:.4rem;min-height:20px}
+        .cg-right{justify-content:flex-end}
+        .cg-wrap{flex-wrap:wrap;padding-bottom:2px}.cg-wrap .cg-val{margin-left:16px;max-width:none}
+        .cg-pin{flex-shrink:0}
+        .cg-pinname{color:#d1d5db;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+        .cg-val{margin-left:auto;padding:0 .35rem;border-radius:3px;background:#2b2e34;border:1px solid #3d424a;color:#f3f4f6;font-family:ui-monospace,monospace;font-size:.7rem;flex-shrink:0;max-width:11rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+        .cg-check{margin-left:auto;width:14px;height:14px;border-radius:3px;border:1px solid #5b616b;background:#1f2227;display:inline-flex;align-items:center;justify-content:center;font-size:.65rem;color:#fff}
+        .cg-check.on{background:#2563eb;border-color:#3b82f6}
+        .cg-fnbody{display:flex;gap:.8rem}
+        .cg-fnleft{flex:1;min-width:0}
+        .cg-fnright{display:flex;flex-direction:column}
+        .cg-var{border-radius:999px}
+        .cg-varbody{display:flex;align-items:center;gap:.55rem;padding:.45rem .65rem .45rem .8rem;background:linear-gradient(90deg,rgba(0,168,244,.18),rgba(0,168,244,.05))}
+        .cg-implicit .cg-varbody{background:linear-gradient(90deg,rgba(156,163,175,.15),rgba(156,163,175,.04))}
+        .cg-srcicon{color:#7dd3fc;display:flex}
+        .cg-implicit .cg-srcicon{color:#cbd5e1}
+        .cg-vartext{display:flex;flex-direction:column;flex:1;min-width:0}
+        .cg-vartitle{font-weight:600;color:#fff}
+        .cg-varsub{font-size:.66rem;color:#9ca3af}
+        .cg-plat{display:grid;grid-template-columns:10px 1fr;column-gap:.45rem;padding:.3rem 0;border-bottom:1px solid #22252a;opacity:.35;transition:opacity .2s}
+        .cg-plat:last-of-type{border-bottom:0}
+        .cg-plat.on{opacity:1}
+        .cg-led{grid-row:span 2;align-self:center;width:8px;height:8px;border-radius:50%;background:#4b5563}
+        .cg-plat.on .cg-led{background:#22c55e;box-shadow:0 0 6px #22c55e}
+        .cg-platname{font-weight:600}
+        .cg-api{font-size:.66rem;color:#9ca3af;font-family:ui-monospace,monospace}
+        .cg-encnote{margin-top:.4rem;font-size:.66rem;color:#9ca3af}
+        .cg-vf{display:block;width:100%;height:auto;border-radius:4px;background:#000}
+        .cg-rec{animation:cgblink 1.2s steps(2,start) infinite}
+        @keyframes cgblink{to{visibility:hidden}}
+        .cg-buffer{transform-origin:11px 0;animation:cgbuf 3s ease-in-out infinite alternate}
+        @keyframes cgbuf{from{transform:scaleX(.82)}to{transform:scaleX(1)}}
+        .cg-file{margin-top:.45rem;font-family:ui-monospace,monospace;font-size:.7rem;color:#c4b5fd;word-break:break-all}
+        .cg-extra{font-size:.7rem;color:#9ca3af}
+        .cg-caption{display:flex;flex-direction:column;gap:1rem;margin-top:1.25rem}
+        @media(min-width:768px){.cg-caption{flex-direction:row;justify-content:space-between;align-items:flex-start}}
+        .cg-caption h3{color:#fff;font-size:1.2rem;font-weight:700;margin-bottom:.3rem}
+        .cg-caption p{color:#9ca3af;max-width:46rem}
+        .cg-caption .cg-who{margin-top:.35rem;font-size:.8rem;color:#a5b4fc}
+        .cg-actions{display:flex;gap:.75rem;align-items:center;flex-shrink:0}
+        .cg-actions .cg-codebtn{padding:.45rem .9rem;border-radius:8px;border:1px solid #4b5563;color:#e5e7eb;font-size:.8rem;background:#111827}
+        .cg-codebtn:hover{border-color:#6366f1}
+        .cg-doclink{font-size:.85rem;color:#818cf8;white-space:nowrap}
+        .cg-doclink:hover{color:#a5b4fc}
+        .cg-code{margin-top:1rem;padding:1rem 1.1rem;border-radius:10px;background:#0d1117;border:1px solid #30363d;color:#d1d5db;font-size:.78rem;line-height:1.55;overflow-x:auto}
+      </style>
+      <script src="/assets/js/capture-graph.js?v=5" defer></script>
 
       <!-- Licensing Section -->
       <div id="licensing" class="py-10 border-t border-gray-800">
