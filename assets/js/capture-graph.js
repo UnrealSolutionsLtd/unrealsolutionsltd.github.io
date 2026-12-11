@@ -190,24 +190,68 @@
   }
 
   // ---------- shell (built once; the 3D canvas lives in .cg-3d) ----------
-  var tabBar = root.querySelector('.cg-tabs');
   var stage = root.querySelector('.cg-stage');
+  var BUY_URL = 'https://buy.stripe.com/28E00keo69T54zHe7xdIA0d';
+  var SHOW = [
+    ['node', 'Blueprint node', true],
+    ['specs', 'Specs & encoders', true],
+    ['customers', 'Customers', true],
+    ['frames', 'Recording frames', true]
+  ];
   stage.innerHTML = '' +
-    '<div class="cg-vp">' +
-      '<div class="cg-3d" aria-label="Unreal Engine style viewport showing RVR cameras" role="img"></div>' +
-      '<div class="cg-pips"></div>' +
-      '<div class="cg-tb cg-tb-l"><span class="cg-ico">&#9776;</span><span>Perspective</span><span>Lit</span><span>Show</span></div>' +
-      '<div class="cg-tb cg-tb-r"><span>&#8982; 10</span><span>&#8737; 10&deg;</span><span>&#10530; 0.25</span><span>&#9635; 4</span></div>' +
-      '<svg class="cg-axis" width="54" height="54" viewBox="0 0 54 54" aria-hidden="true"><line x1="12" y1="42" x2="40" y2="42" stroke="#e23b3b" stroke-width="2.5"/><line x1="12" y1="42" x2="26" y2="30" stroke="#5fd35f" stroke-width="2.5"/><line x1="12" y1="42" x2="12" y2="14" stroke="#3b82f6" stroke-width="2.5"/><text x="43" y="46" fill="#e23b3b" font-size="10" font-family="monospace">X</text><text x="27" y="28" fill="#5fd35f" font-size="10" font-family="monospace">Y</text><text x="8" y="11" fill="#3b82f6" font-size="10" font-family="monospace">Z</text></svg>' +
-      '<div class="cg-status"><span class="cg-lvl">Lvl_RVR_Demo</span><span class="cg-hint">Drag to orbit</span></div>' +
-      '<div class="cg-nodehost"></div>' +
+    '<div class="cg-editor">' +
+      '<div class="cg-bar">' +
+        '<div class="cg-brand"><img src="/assets/logo.png" alt="" width="22" height="22"><span>RVR</span></div>' +
+        '<div class="cg-tabs" role="tablist" aria-label="Use cases"></div>' +
+        '<div class="cg-buy">' +
+          '<a class="cg-demo" href="https://youtu.be/dmlnrD67Wx8" target="_blank" rel="noopener noreferrer"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8zM9.5 15.6V8.4l6.3 3.6z"/></svg>Demo</a>' +
+          '<a class="cg-play" href="' + BUY_URL + '" data-cta-position="viewport"><svg width="13" height="13" viewBox="0 0 12 12"><path d="M2 1l9 5-9 5z" fill="currentColor"/></svg>Buy for $299</a>' +
+        '</div>' +
+      '</div>' +
+      '<div class="cg-vp">' +
+        '<div class="cg-3d" aria-label="Unreal Engine style viewport showing RVR cameras" role="img"></div>' +
+        '<div class="cg-pips"></div>' +
+        '<div class="cg-tb cg-tb-l"><span class="cg-ico">&#9776;</span><span>Perspective</span><span>Lit</span>' +
+          '<button type="button" class="cg-showbtn" aria-expanded="false">Show &#9662;</button>' +
+          '<div class="cg-showmenu" hidden><p>Show</p>' + SHOW.map(function (o) {
+            return '<label><input type="checkbox" data-show="' + o[0] + '"' + (o[2] ? ' checked' : '') + '><span>' + o[1] + '</span></label>';
+          }).join('') + '</div>' +
+        '</div>' +
+        '<div class="cg-tb cg-tb-r"><span>&#8982; 10</span><span>&#8737; 10&deg;</span><span>&#10530; 0.25</span><span>&#9635; 4</span></div>' +
+        '<div class="cg-card cg-specs"></div>' +
+        '<div class="cg-card cg-customers"><p class="cg-cardhead">Used by</p><div class="cg-logos">' +
+          ['amazon_games.png|Amazon Games', 'meta.png|Meta Research', 'rico.png|Rico', 'unlit.png|Unlit Studio'].map(function (x) {
+            var p = x.split('|'); return '<span><img src="/assets/customer-logos/' + p[0] + '" alt="' + p[1] + '" title="' + p[1] + '"></span>';
+          }).join('') + '</div></div>' +
+        '<svg class="cg-axis" width="54" height="54" viewBox="0 0 54 54" aria-hidden="true"><line x1="12" y1="42" x2="40" y2="42" stroke="#e23b3b" stroke-width="2.5"/><line x1="12" y1="42" x2="26" y2="30" stroke="#5fd35f" stroke-width="2.5"/><line x1="12" y1="42" x2="12" y2="14" stroke="#3b82f6" stroke-width="2.5"/><text x="43" y="46" fill="#e23b3b" font-size="10" font-family="monospace">X</text><text x="27" y="28" fill="#5fd35f" font-size="10" font-family="monospace">Y</text><text x="8" y="11" fill="#3b82f6" font-size="10" font-family="monospace">Z</text></svg>' +
+        '<div class="cg-status"><span class="cg-lvl">Lvl_RVR_Demo</span><span class="cg-hint">Drag to orbit</span></div>' +
+        '<div class="cg-nodehost"></div>' +
+      '</div>' +
     '</div>' +
-    '<div class="cg-enc"></div>' +
     '<div class="cg-caption"></div>' +
     '<pre class="cg-code" hidden><code></code></pre>';
+  var tabBar = stage.querySelector('.cg-tabs');
+  var vpEl = stage.querySelector('.cg-vp');
+
+  // Show menu: toggles overlays, like Unreal's Show flags
+  var showBtn = stage.querySelector('.cg-showbtn'), showMenu = stage.querySelector('.cg-showmenu');
+  showBtn.addEventListener('click', function (e) {
+    e.stopPropagation();
+    showMenu.hidden = !showMenu.hidden;
+    showBtn.setAttribute('aria-expanded', String(!showMenu.hidden));
+  });
+  showMenu.addEventListener('click', function (e) { e.stopPropagation(); });
+  showMenu.addEventListener('pointerdown', function (e) { e.stopPropagation(); });
+  document.addEventListener('click', function () { showMenu.hidden = true; showBtn.setAttribute('aria-expanded', 'false'); });
+  Array.prototype.forEach.call(showMenu.querySelectorAll('input'), function (cb) {
+    cb.addEventListener('change', function () {
+      vpEl.classList.toggle('cg-hide-' + cb.dataset.show, !cb.checked);
+      if (typeof gtag === 'function') gtag('event', 'select_content', { content_type: 'viewport_show_flag', item_id: cb.dataset.show + (cb.checked ? '_on' : '_off') });
+    });
+  });
 
   var nodeHost = stage.querySelector('.cg-nodehost');
-  var encEl = stage.querySelector('.cg-enc');
+  var specsEl = stage.querySelector('.cg-specs');
   var capEl = stage.querySelector('.cg-caption');
   var codeEl = stage.querySelector('.cg-code');
 
@@ -224,10 +268,13 @@
         '<div class="cg-body">' + pinsHtml + '</div>' +
       '</div>';
 
-    encEl.innerHTML = '<span class="cg-enc-label">H.264, native encoder:</span>' + PLATFORMS.map(function (pl) {
-      var on = t.platforms.indexOf(pl.id) !== -1;
-      return '<span class="cg-encchip' + (on ? ' on' : '') + '"><span class="cg-led"></span>' + pl.name + ' <em>' + pl.api + '</em></span>';
-    }).join('') + '<span class="cg-enc-note">No FFmpeg. No extra DLLs.</span>';
+    specsEl.innerHTML = '<p class="cg-cardhead">Runtime Video Recorder</p>' +
+      '<p class="cg-spec">Unreal Engine 5.3 - 5.9 &middot; Blueprint &amp; C++</p>' +
+      '<p class="cg-spec">H.264 MP4 &middot; native encoder &middot; no FFmpeg, no DLLs</p>' +
+      '<div class="cg-encs">' + PLATFORMS.map(function (pl) {
+        var on = t.platforms.indexOf(pl.id) !== -1;
+        return '<span class="cg-encchip' + (on ? ' on' : '') + '"><span class="cg-led"></span>' + pl.name + ' <em>' + pl.api + '</em></span>';
+      }).join('') + '</div>';
 
     capEl.innerHTML = '' +
       '<div><h3>' + esc(t.title) + '</h3><p>' + esc(t.body) + '</p>' +
@@ -248,37 +295,80 @@
     window.dispatchEvent(new CustomEvent('cg:tab', { detail: { id: t.id } }));
   }
 
-  // ---------- tabs ----------
-  var current = null;
+  // ---------- tabs (icon + label, auto-cycle until the user interacts) ----------
+  var ICON = {
+    gameplay: '<path d="M6 9h4M8 7v4M15 10h.01M17.5 8.5h.01"/><path d="M7.5 5h9A4.5 4.5 0 0 1 21 9.5l.6 5.2a2.6 2.6 0 0 1-4.6 2l-1.8-2.2H8.8L7 16.7a2.6 2.6 0 0 1-4.6-2L3 9.5A4.5 4.5 0 0 1 7.5 5z"/>',
+    capture: '<rect x="2" y="8" width="13" height="10" rx="2"/><path d="M15 11.5 21 8v10l-6-3.5"/><circle cx="5.5" cy="5" r="2.2"/><circle cx="11" cy="5" r="2.2"/>',
+    training: '<path d="M3 9.5A2.5 2.5 0 0 1 5.5 7h13A2.5 2.5 0 0 1 21 9.5v4a2.5 2.5 0 0 1-2.5 2.5h-3l-2-2.2h-3L8.5 16h-3A2.5 2.5 0 0 1 3 13.5z"/><path d="M9 4.5h6"/>',
+    simulation: '<path d="m12 3 8 4.5-8 4.5-8-4.5z"/><path d="m4 12 8 4.5 8-4.5"/><path d="m4 16.5 8 4.5 8-4.5"/>',
+    ar: '<rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="m12 8.5 3 1.7v3.6L12 15.5l-3-1.7v-3.6z"/><path d="M12 12v3.5M9 10.2l3 1.8 3-1.8"/><path d="M10.5 19h3"/>',
+    previz: '<rect x="2" y="5" width="20" height="14" rx="1.5"/><path d="M2 8.5h20M2 15.5h20"/><path d="m10 10.3 4 1.7-4 1.7z"/>'
+  };
+  var AUTO_MS = 7000;
+  var current = null, auto = true, autoTimer = null, inView = true;
+
   TABS.forEach(function (t) {
     var b = document.createElement('button');
     b.type = 'button';
     b.className = 'cg-tab';
     b.setAttribute('role', 'tab');
     b.dataset.tab = t.id;
-    b.textContent = t.label;
-    b.addEventListener('click', function () { select(t.id, true); });
+    b.innerHTML = '<svg class="cg-tabico" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + (ICON[t.id] || '') + '</svg>' +
+      '<span>' + esc(t.label) + '</span><i class="cg-tabbar"></i>';
+    b.addEventListener('click', function () { stopAuto(); select(t.id, true); });
     tabBar.appendChild(b);
   });
 
   function select(id, user) {
     var t = TABS.filter(function (x) { return x.id === id; })[0] || TABS[0];
-    if (current === t.id) return;
+    if (current === t.id) { if (auto) scheduleAuto(); return; }
     current = t.id;
     Array.prototype.forEach.call(tabBar.children, function (b) {
       var on = b.dataset.tab === t.id;
       b.classList.toggle('active', on);
       b.setAttribute('aria-selected', String(on));
+      if (on && tabBar.scrollWidth > tabBar.clientWidth) tabBar.scrollTo({ left: b.offsetLeft - tabBar.offsetLeft - 8, behavior: 'smooth' });
+      var bar = b.querySelector('.cg-tabbar');
+      bar.style.animation = 'none'; void bar.offsetWidth; bar.style.animation = '';
     });
     render(t);
+    if (auto) scheduleAuto();
     if (user && typeof gtag === 'function') {
       gtag('event', 'select_content', { content_type: 'capture_graph_tab', item_id: t.id });
     }
   }
 
+  function scheduleAuto() {
+    clearTimeout(autoTimer);
+    if (!auto || !inView) { tabBar.classList.remove('cg-auto'); return; }
+    tabBar.classList.add('cg-auto');
+    autoTimer = setTimeout(function () {
+      var i = TABS.findIndex(function (x) { return x.id === current; });
+      select(TABS[(i + 1) % TABS.length].id, false);
+    }, AUTO_MS);
+  }
+  function stopAuto() {
+    if (!auto) return;
+    auto = false; clearTimeout(autoTimer); tabBar.classList.remove('cg-auto');
+  }
+  // dragging the 3D viewport also counts as "the user took over"
+  stage.querySelector('.cg-3d').addEventListener('pointerdown', stopAuto);
+
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(function (es) {
+      var was = inView; inView = es[0].isIntersecting;
+      if (inView !== was || inView) {
+        // restart the current tab's countdown when the section comes back into view
+        Array.prototype.forEach.call(tabBar.querySelectorAll('.cg-tabbar'), function (bar) { bar.style.animation = 'none'; void bar.offsetWidth; bar.style.animation = ''; });
+        scheduleAuto();
+      }
+    }, { threshold: 0.15 }).observe(stage);
+  } else { inView = true; }
+  if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) auto = false;
+
   document.addEventListener('click', function (e) {
     var a = e.target.closest && e.target.closest('[data-cg-tab]');
-    if (a) select(a.getAttribute('data-cg-tab'), true);
+    if (a) { stopAuto(); select(a.getAttribute('data-cg-tab'), true); }
   });
 
   var fromHash = (location.hash.match(/^#capture-graph-(\w+)/) || [])[1];

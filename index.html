@@ -437,124 +437,74 @@
         <div id="site-nav" data-logo-path="/assets/logo.png"></div>
         <script src="/assets/js/nav.js?v=2"></script>
 
-        <!-- Hero Section - RVR Product Focus -->
-        <div class="pt-8 sm:pt-32 pb-6">
-          <div class="text-center">
-            <h1 class="text-2xl sm:text-4xl lg:text-5xl font-bold tracking-tight mb-3">
-              <span class="bg-gradient-to-r from-blue-400 to-indigo-400 bg-clip-text text-transparent">Runtime Video Recorder</span><br>
+        <!-- Hero: compact title, the 3D viewport is the hero -->
+        <div class="pt-20 sm:pt-24 pb-3">
+          <div class="text-center px-4">
+            <h1 class="text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight">
+              <span class="bg-gradient-to-r from-blue-400 to-indigo-400 bg-clip-text text-transparent">Runtime Video Recorder</span>
+              <span class="text-white"> records video inside your shipped Unreal app.</span>
             </h1>
-            <p class="text-xl sm:text-3xl font-semibold text-white max-w-3xl mx-auto mb-3">
-              Record video inside your shipped Unreal app.
-            </p>
-            <p class="text-base sm:text-lg text-gray-400 max-w-2xl mx-auto mb-5">
-              Any platform. No OBS, no editor.
-            </p>
-
-            <!-- CTAs -->
-            <div class="flex flex-col sm:flex-row items-center justify-center gap-3 mb-6">
-              <a
-                href="https://buy.stripe.com/28E00keo69T54zHe7xdIA0d"
-                data-cta-position="hero"
-                class="inline-flex items-center px-6 py-3 text-sm font-semibold text-white rounded-lg shadow-lg hover:shadow-xl transition-all duration-200"
-                style="background: linear-gradient(135deg, #2563eb 0%, #4f46e5 100%);"
-              >
-                Buy for $299
-                <svg class="w-4 h-4 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/>
-                </svg>
-              </a>
-              <a
-                href="https://youtu.be/dmlnrD67Wx8"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="inline-flex items-center px-6 py-3 text-sm font-medium text-red-400 bg-gray-800/50 border border-red-500/50 rounded-lg hover:bg-gray-700/50 hover:text-red-300 hover:border-red-400 transition-all duration-200"
-              >
-                <svg class="w-4 h-4 mr-2" fill="currentColor" viewBox="0 0 24 24">
-                  <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
-                </svg>
-                Watch Demo
-              </a>
-            </div>
-
-            <!-- Three use-case tiles -->
-            <div class="grid sm:grid-cols-3 gap-3 max-w-4xl mx-auto mb-8 text-left">
-              <a href="#capture-graph" data-cg-tab="gameplay" class="hero-tile group block rounded-xl border border-gray-700/60 bg-gray-800/40 p-4 hover:border-indigo-400/60 hover:bg-gray-800/70 transition-colors">
-                <p class="text-xs font-semibold uppercase tracking-wider text-indigo-300 mb-1">In-game clips &amp; replay</p>
-                <p class="text-sm text-gray-300">Players press a button and keep the last 30 seconds. Saved as MP4.</p>
-              </a>
-              <a href="#capture-graph" data-cg-tab="ar" class="hero-tile group block rounded-xl border border-gray-700/60 bg-gray-800/40 p-4 hover:border-indigo-400/60 hover:bg-gray-800/70 transition-colors">
-                <p class="text-xs font-semibold uppercase tracking-wider text-indigo-300 mb-1">VR &amp; mobile</p>
-                <p class="text-sm text-gray-300">Hardware encoding on Quest, Android and iOS. Runs on the device, offline.</p>
-              </a>
-              <a href="/docs/products/runtime-video-recorder/how-to/bug-report-button" class="hero-tile group block rounded-xl border border-gray-700/60 bg-gray-800/40 p-4 hover:border-indigo-400/60 hover:bg-gray-800/70 transition-colors">
-                <p class="text-xs font-semibold uppercase tracking-wider text-indigo-300 mb-1">Studio QA</p>
-                <p class="text-sm text-gray-300">Every bug report arrives with the last 60 seconds of video.</p>
-              </a>
-            </div>
-
-            <!-- Compact trust + platform strip -->
-            <p class="text-sm font-semibold tracking-wider uppercase text-gray-400 mb-3">Our customers</p>
-            <div class="flex flex-wrap justify-center items-center gap-4 mb-3">
-              <div class="flex items-center justify-center px-4 py-2 rounded-md" style="background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);">
-                <img src="/assets/customer-logos/amazon_games.png" alt="Amazon Games" title="Amazon Games" class="h-10 w-auto object-contain">
-              </div>
-              <div class="flex items-center justify-center px-4 py-2 rounded-md" style="background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);">
-                <img src="/assets/customer-logos/meta.png" alt="Meta Research" title="Meta Research" class="h-9 w-auto object-contain">
-              </div>
-              <div class="flex items-center justify-center px-4 py-2 rounded-md" style="background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);">
-                <img src="/assets/customer-logos/rico.png" alt="Rico" title="Rico" class="h-9 w-auto object-contain">
-              </div>
-              <div class="flex items-center justify-center px-4 py-2 rounded-md" style="background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);">
-                <img src="/assets/customer-logos/unlit.png" alt="Unlit Studio" title="Unlit Studio" class="h-9 w-auto object-contain">
-              </div>
-            </div>
-            <div class="flex flex-wrap justify-center items-center gap-4 text-gray-300 mb-4">
-              <span class="text-sm font-semibold tracking-wider uppercase text-gray-400">Unreal Engine 5.3 - 5.9</span>
-              <span class="text-gray-600">|</span>
-              <div class="flex items-center gap-3">
-                <div class="flex flex-col items-center" title="Windows">
-                  <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor"><path d="M0 3.449L9.75 2.1v9.451H0m10.949-9.602L24 0v11.4H10.949M0 12.6h9.75v9.451L0 20.699M10.949 12.6H24V24l-12.9-1.801"/></svg>
-                </div>
-                <div class="flex flex-col items-center" title="MacOS">
-                  <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/></svg>
-                </div>
-                <div class="flex flex-col items-center" title="Android">
-                  <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor"><path d="M17.523 15.341c-.5 0-.906-.406-.906-.906s.406-.906.906-.906.906.406.906.906-.406.906-.906.906m-11.046 0c-.5 0-.906-.406-.906-.906s.406-.906.906-.906.906.406.906.906-.406.906-.906.906M17.997 7.207l1.701-2.947c.095-.164.039-.374-.125-.469-.164-.095-.374-.039-.469.125l-1.723 2.984A10.031 10.031 0 0 0 12 5.445c-1.901 0-3.673.528-5.181 1.455L5.096 3.916c-.095-.164-.305-.22-.469-.125-.164.095-.22.305-.125.469l1.701 2.947C2.937 9.116.881 12.753.881 16.907h22.238c0-4.154-2.056-7.791-5.322-9.7"/></svg>
-                </div>
-                <div class="flex flex-col items-center" title="Linux">
-                  <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor"><path d="M12.504 0c-.155 0-.311.002-.465.006C7.478.176 4.09 3.804 4.09 8.523v3.879c0 .252-.045.446-.179.609-.2.245-.464.374-.737.374-.5 0-.961-.358-.961-.818V8.523C2.213 3.178 6.38.001 11.76 0h.745c5.38.001 9.547 3.178 9.547 8.523v3.964c0 .46-.461.818-.961.818-.273 0-.537-.129-.737-.374-.134-.163-.179-.357-.179-.609V8.523c0-4.719-3.388-8.347-7.949-8.517-.154-.004-.31-.006-.465-.006h-.257zm-4.5 9.75c-1.5 0-2.25 1.5-2.25 3s.75 3 2.25 3 2.25-1.5 2.25-3-.75-3-2.25-3zm9 0c-1.5 0-2.25 1.5-2.25 3s.75 3 2.25 3 2.25-1.5 2.25-3-.75-3-2.25-3z"/></svg>
-                </div>
-                <div class="flex flex-col items-center" title="Meta Quest">
-                  <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor"><path d="M12 5.5C5.271 5.5.5 8.514.5 12.207c0 3.382 4.058 6.155 9.231 6.489l-.442 1.618c-.071.261.103.523.365.594.262.071.523-.103.594-.365l.518-1.896c.411.02.824.031 1.234.031s.823-.011 1.234-.031l.518 1.896c.071.262.332.436.594.365.262-.071.436-.333.365-.594l-.442-1.618c5.173-.334 9.231-3.107 9.231-6.489C23.5 8.514 18.729 5.5 12 5.5zm-4.77 9.614c-1.705 0-3.088-1.397-3.088-3.121s1.383-3.121 3.088-3.121h1.54c1.705 0 3.088 1.397 3.088 3.121s-1.383 3.121-3.088 3.121h-1.54zm9.54 0c-1.705 0-3.088-1.397-3.088-3.121s1.383-3.121 3.088-3.121h1.54c1.705 0 3.088 1.397 3.088 3.121s-1.383 3.121-3.088 3.121h-1.54z"/></svg>
-                </div>
-                <div class="flex flex-col items-center" title="tvOS">
-                  <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor"><path d="M21 2H3c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h7v2H8v2h8v-2h-2v-2h7c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm0 14H3V4h18v12z"/></svg>
-                </div>
-              </div>
-            </div>
+            <p class="mt-2 text-sm sm:text-base text-gray-400">Any camera. Any render target. Any platform. Orange frames are what RVR records, live.</p>
           </div>
         </div>
       </div>
 
-      <!-- Capture graph: interactive infographic -->
-      <section id="capture-graph" class="py-12 border-t border-gray-800 scroll-mt-20">
-        <div class="mx-auto max-w-7xl px-4 lg:px-8">
-          <div class="text-center mb-6">
-            <h2 class="text-3xl font-bold tracking-tight text-white sm:text-4xl mb-3">Any camera. Any render target.</h2>
-            <p class="text-gray-400 max-w-2xl mx-auto">Pick a use case. Orange frames are what RVR records, live.</p>
-          </div>
-          <div class="cg-tabs" role="tablist" aria-label="Use cases"></div>
+      <!-- Capture viewport: the product, as an Unreal editor window -->
+      <section id="capture-graph" class="pb-10 scroll-mt-20">
+        <div class="mx-auto max-w-[1680px] px-2 sm:px-4 lg:px-6">
           <div class="cg-stage"></div>
         </div>
       </section>
       <style>
         .cg-tabs{display:flex;flex-wrap:wrap;justify-content:center;gap:.5rem;margin-bottom:1rem}
-        .cg-tabs .cg-tab{padding:.45rem .95rem;border-radius:9999px;border:1px solid #374151;background:#111827;color:#d1d5db;font-size:.875rem;font-weight:500;transition:all .15s}
+        .cg-tabs .cg-tab{position:relative;overflow:hidden;display:inline-flex;align-items:center;gap:.5rem;padding:.5rem 1rem .5rem .8rem;border-radius:12px;border:1px solid #374151;background:#111827;color:#d1d5db;font-size:.875rem;font-weight:500;transition:all .15s}
+        .cg-tabico{flex-shrink:0;color:#9ca3af;transition:color .15s}
+        .cg-tabs .cg-tab:hover .cg-tabico,.cg-tabs .cg-tab.active .cg-tabico{color:#fff}
+        .cg-tabbar{position:absolute;left:0;bottom:0;height:3px;width:100%;background:#c7d2fe;transform:scaleX(0);transform-origin:left;opacity:0}
+        .cg-auto .cg-tab.active .cg-tabbar{opacity:.9;animation:cgtab 7s linear forwards}
+        @keyframes cgtab{to{transform:scaleX(1)}}
+        @media(max-width:640px){.cg-tabs .cg-tab{padding:.45rem .7rem;font-size:.8rem}}
         .cg-tabs .cg-tab:hover{border-color:#6366f1;color:#fff}
         .cg-tabs .cg-tab.active{background:#4f46e5;border-color:#6366f1;color:#fff}
-        /* Unreal-style viewport */
-        .cg-vp{position:relative;height:min(64vw,640px);min-height:420px;border-radius:10px;overflow:hidden;border:1px solid #000;
-          box-shadow:0 0 0 1px #2c2f36,0 30px 80px rgba(0,0,0,.5);background:linear-gradient(#3e5f8c,#c3d0dc 60%,#7d7f83 60%)}
+        /* Unreal-style editor window */
+        .cg-editor{border-radius:12px;overflow:hidden;border:1px solid #000;box-shadow:0 0 0 1px #2c2f36,0 30px 90px rgba(0,0,0,.55);background:#151619}
+        .cg-bar{display:flex;align-items:center;gap:.6rem;padding:.4rem .5rem;background:linear-gradient(#232529,#1b1c20);border-bottom:1px solid #000}
+        .cg-brand{display:flex;align-items:center;gap:.4rem;padding:0 .35rem;color:#e5e7eb;font-weight:800;font-size:.8rem;letter-spacing:.08em;flex-shrink:0}
+        .cg-brand img{border-radius:4px}
+        .cg-bar .cg-tabs{flex:1;min-width:0;display:flex;flex-wrap:nowrap;justify-content:flex-start;gap:2px;margin:0;overflow-x:auto;scrollbar-width:none}
+        .cg-bar .cg-tabs::-webkit-scrollbar{display:none}
+        .cg-bar .cg-tabs .cg-tab{flex-shrink:0;border-radius:6px;border:1px solid transparent;background:transparent;padding:.4rem .7rem;font-size:.82rem;color:#c4c7cc}
+        .cg-bar .cg-tabs .cg-tab:hover{background:#2b2e34;border-color:#3a3e46;color:#fff}
+        .cg-bar .cg-tabs .cg-tab.active{background:#33363d;border-color:#4b505a;color:#fff;box-shadow:inset 0 -2px 0 #6366f1}
+        .cg-buy{display:flex;align-items:center;gap:.4rem;flex-shrink:0}
+        .cg-demo{display:inline-flex;align-items:center;gap:.35rem;padding:.42rem .7rem;border-radius:6px;border:1px solid #3a3e46;background:#2a2c31;color:#f87171;font-size:.8rem;font-weight:600}
+        .cg-demo:hover{background:#33363d;color:#fca5a5}
+        .cg-play{display:inline-flex;align-items:center;gap:.5rem;padding:.48rem 1rem;border-radius:6px;background:linear-gradient(#2fb34f,#1f8f3c);border:1px solid #0e5c22;color:#fff;font-size:.9rem;font-weight:800;letter-spacing:.01em;box-shadow:0 0 0 1px rgba(255,255,255,.08) inset,0 0 22px rgba(47,179,79,.45);animation:cgplay 2.6s ease-in-out infinite}
+        .cg-play:hover{background:linear-gradient(#38c95b,#23a044);box-shadow:0 0 0 1px rgba(255,255,255,.12) inset,0 0 30px rgba(56,201,91,.7)}
+        @keyframes cgplay{50%{box-shadow:0 0 0 1px rgba(255,255,255,.08) inset,0 0 34px rgba(47,179,79,.75)}}
+        @media(prefers-reduced-motion:reduce){.cg-play{animation:none}}
+        @media(max-width:760px){.cg-bar{flex-wrap:wrap;row-gap:.35rem}.cg-bar .cg-tabs{order:3;flex:0 0 100%}.cg-buy{margin-left:auto}.cg-demo{padding:.42rem .55rem;font-size:0;gap:0}.cg-demo svg{width:15px;height:15px}.cg-play{padding:.45rem .8rem;font-size:.85rem}}
+        .cg-vp{position:relative;height:clamp(520px,calc(100vh - 210px),940px);overflow:hidden;background:linear-gradient(#3e5f8c,#c3d0dc 60%,#7d7f83 60%)}
+        .cg-showbtn{pointer-events:auto;padding:3px 9px;border-radius:4px;background:rgba(20,21,24,.82);border:1px solid rgba(0,0,0,.6);color:#fff;font-size:12px;line-height:18px;font-family:"Segoe UI",system-ui,sans-serif}
+        .cg-showbtn:hover,.cg-showbtn[aria-expanded=true]{background:#3b3f47}
+        .cg-showmenu{pointer-events:auto;position:absolute;top:28px;left:150px;min-width:200px;padding:6px;border-radius:6px;background:#1f2125;border:1px solid #000;box-shadow:0 12px 30px rgba(0,0,0,.6);font-family:"Segoe UI",system-ui,sans-serif}
+        .cg-showmenu p{padding:2px 8px 6px;font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:#8b93a1}
+        .cg-showmenu label{display:flex;align-items:center;gap:8px;padding:5px 8px;border-radius:4px;font-size:13px;color:#e5e7eb;cursor:pointer}
+        .cg-showmenu label:hover{background:#2f3238}
+        .cg-showmenu input{accent-color:#f5a623}
+        .cg-card{position:absolute;z-index:3;padding:.55rem .7rem;border-radius:7px;background:rgba(14,15,17,.86);border:1px solid #000;box-shadow:0 8px 24px rgba(0,0,0,.45);backdrop-filter:blur(4px);color:#e5e7eb;font-family:"Segoe UI",system-ui,sans-serif}
+        .cg-cardhead{font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:#a5b4fc;font-weight:700;margin-bottom:.3rem}
+        .cg-specs{left:12px;top:46px;max-width:330px}
+        .cg-spec{font-size:12px;color:#d1d5db;line-height:1.5}
+        .cg-encs{display:flex;flex-wrap:wrap;gap:4px;margin-top:.45rem}
+        .cg-specs .cg-encchip{font-size:11px;padding:.12rem .45rem}
+        .cg-specs .cg-encchip em{font-size:10px}
+        .cg-customers{right:12px;bottom:12px}
+        .cg-logos{display:flex;gap:6px}
+        .cg-logos span{display:flex;align-items:center;justify-content:center;height:30px;padding:0 8px;border-radius:4px;background:linear-gradient(135deg,#f8f9fa,#e9ecef)}
+        .cg-logos img{height:20px;width:auto}
+        .cg-hide-node .cg-nodehost,.cg-hide-specs .cg-specs,.cg-hide-customers .cg-customers,.cg-hide-frames .cg-pips{display:none}
+        @media(max-width:760px){.cg-specs,.cg-customers{display:none}}
         .cg-3d{position:absolute;inset:0;cursor:grab}
         .cg-3d:active{cursor:grabbing}
         .cg-3d canvas{display:block}
@@ -619,8 +569,68 @@
         .cg-code{margin-top:1rem;padding:1rem 1.1rem;border-radius:10px;background:#0d1117;border:1px solid #30363d;color:#d1d5db;font-size:.78rem;line-height:1.55;overflow-x:auto}
       </style>
       <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
-      <script src="/assets/js/capture-graph.js?v=6" defer></script>
-      <script type="module" src="/assets/js/capture-viewport.js?v=3"></script>
+      <script src="/assets/js/capture-graph.js?v=9" defer></script>
+      <script type="module" src="/assets/js/capture-viewport.js?v=4"></script>
+
+      <!-- Use-case tiles + customers (below the product viewport) -->
+      <div class="mx-auto max-w-6xl px-6 lg:px-8 text-center pb-10">
+            <!-- Three use-case tiles -->
+            <div class="grid sm:grid-cols-3 gap-3 max-w-4xl mx-auto mb-8 text-left">
+              <a href="#capture-graph" data-cg-tab="gameplay" class="hero-tile group block rounded-xl border border-gray-700/60 bg-gray-800/40 p-4 hover:border-indigo-400/60 hover:bg-gray-800/70 transition-colors">
+                <p class="text-xs font-semibold uppercase tracking-wider text-indigo-300 mb-1">In-game clips &amp; replay</p>
+                <p class="text-sm text-gray-300">Players press a button and keep the last 30 seconds. Saved as MP4.</p>
+              </a>
+              <a href="#capture-graph" data-cg-tab="ar" class="hero-tile group block rounded-xl border border-gray-700/60 bg-gray-800/40 p-4 hover:border-indigo-400/60 hover:bg-gray-800/70 transition-colors">
+                <p class="text-xs font-semibold uppercase tracking-wider text-indigo-300 mb-1">VR &amp; mobile</p>
+                <p class="text-sm text-gray-300">Hardware encoding on Quest, Android and iOS. Runs on the device, offline.</p>
+              </a>
+              <a href="/docs/products/runtime-video-recorder/how-to/bug-report-button" class="hero-tile group block rounded-xl border border-gray-700/60 bg-gray-800/40 p-4 hover:border-indigo-400/60 hover:bg-gray-800/70 transition-colors">
+                <p class="text-xs font-semibold uppercase tracking-wider text-indigo-300 mb-1">Studio QA</p>
+                <p class="text-sm text-gray-300">Every bug report arrives with the last 60 seconds of video.</p>
+              </a>
+            </div>
+
+            <!-- Compact trust + platform strip -->
+            <p class="text-sm font-semibold tracking-wider uppercase text-gray-400 mb-3">Our customers</p>
+            <div class="flex flex-wrap justify-center items-center gap-4 mb-3">
+              <div class="flex items-center justify-center px-4 py-2 rounded-md" style="background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);">
+                <img src="/assets/customer-logos/amazon_games.png" alt="Amazon Games" title="Amazon Games" class="h-10 w-auto object-contain">
+              </div>
+              <div class="flex items-center justify-center px-4 py-2 rounded-md" style="background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);">
+                <img src="/assets/customer-logos/meta.png" alt="Meta Research" title="Meta Research" class="h-9 w-auto object-contain">
+              </div>
+              <div class="flex items-center justify-center px-4 py-2 rounded-md" style="background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);">
+                <img src="/assets/customer-logos/rico.png" alt="Rico" title="Rico" class="h-9 w-auto object-contain">
+              </div>
+              <div class="flex items-center justify-center px-4 py-2 rounded-md" style="background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);">
+                <img src="/assets/customer-logos/unlit.png" alt="Unlit Studio" title="Unlit Studio" class="h-9 w-auto object-contain">
+              </div>
+            </div>
+            <div class="flex flex-wrap justify-center items-center gap-4 text-gray-300 mb-4">
+              <span class="text-sm font-semibold tracking-wider uppercase text-gray-400">Unreal Engine 5.3 - 5.9</span>
+              <span class="text-gray-600">|</span>
+              <div class="flex items-center gap-3">
+                <div class="flex flex-col items-center" title="Windows">
+                  <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor"><path d="M0 3.449L9.75 2.1v9.451H0m10.949-9.602L24 0v11.4H10.949M0 12.6h9.75v9.451L0 20.699M10.949 12.6H24V24l-12.9-1.801"/></svg>
+                </div>
+                <div class="flex flex-col items-center" title="MacOS">
+                  <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/></svg>
+                </div>
+                <div class="flex flex-col items-center" title="Android">
+                  <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor"><path d="M17.523 15.341c-.5 0-.906-.406-.906-.906s.406-.906.906-.906.906.406.906.906-.406.906-.906.906m-11.046 0c-.5 0-.906-.406-.906-.906s.406-.906.906-.906.906.406.906.906-.406.906-.906.906M17.997 7.207l1.701-2.947c.095-.164.039-.374-.125-.469-.164-.095-.374-.039-.469.125l-1.723 2.984A10.031 10.031 0 0 0 12 5.445c-1.901 0-3.673.528-5.181 1.455L5.096 3.916c-.095-.164-.305-.22-.469-.125-.164.095-.22.305-.125.469l1.701 2.947C2.937 9.116.881 12.753.881 16.907h22.238c0-4.154-2.056-7.791-5.322-9.7"/></svg>
+                </div>
+                <div class="flex flex-col items-center" title="Linux">
+                  <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor"><path d="M12.504 0c-.155 0-.311.002-.465.006C7.478.176 4.09 3.804 4.09 8.523v3.879c0 .252-.045.446-.179.609-.2.245-.464.374-.737.374-.5 0-.961-.358-.961-.818V8.523C2.213 3.178 6.38.001 11.76 0h.745c5.38.001 9.547 3.178 9.547 8.523v3.964c0 .46-.461.818-.961.818-.273 0-.537-.129-.737-.374-.134-.163-.179-.357-.179-.609V8.523c0-4.719-3.388-8.347-7.949-8.517-.154-.004-.31-.006-.465-.006h-.257zm-4.5 9.75c-1.5 0-2.25 1.5-2.25 3s.75 3 2.25 3 2.25-1.5 2.25-3-.75-3-2.25-3zm9 0c-1.5 0-2.25 1.5-2.25 3s.75 3 2.25 3 2.25-1.5 2.25-3-.75-3-2.25-3z"/></svg>
+                </div>
+                <div class="flex flex-col items-center" title="Meta Quest">
+                  <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor"><path d="M12 5.5C5.271 5.5.5 8.514.5 12.207c0 3.382 4.058 6.155 9.231 6.489l-.442 1.618c-.071.261.103.523.365.594.262.071.523-.103.594-.365l.518-1.896c.411.02.824.031 1.234.031s.823-.011 1.234-.031l.518 1.896c.071.262.332.436.594.365.262-.071.436-.333.365-.594l-.442-1.618c5.173-.334 9.231-3.107 9.231-6.489C23.5 8.514 18.729 5.5 12 5.5zm-4.77 9.614c-1.705 0-3.088-1.397-3.088-3.121s1.383-3.121 3.088-3.121h1.54c1.705 0 3.088 1.397 3.088 3.121s-1.383 3.121-3.088 3.121h-1.54zm9.54 0c-1.705 0-3.088-1.397-3.088-3.121s1.383-3.121 3.088-3.121h1.54c1.705 0 3.088 1.397 3.088 3.121s-1.383 3.121-3.088 3.121h-1.54z"/></svg>
+                </div>
+                <div class="flex flex-col items-center" title="tvOS">
+                  <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor"><path d="M21 2H3c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h7v2H8v2h8v-2h-2v-2h7c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm0 14H3V4h18v12z"/></svg>
+                </div>
+              </div>
+            </div>
+      </div>
 
       <!-- Licensing Section -->
       <div id="licensing" class="py-10 border-t border-gray-800">

@@ -339,7 +339,7 @@ function init() {
     renderer.render(scene, edCam);
 
     renderer.setScissorTest(true);
-    rects.forEach(({ x, y, w, h, rc }) => {
+    if (!host.parentElement.classList.contains('cg-hide-frames')) rects.forEach(({ x, y, w, h, rc }) => {
       const yy = H - y - h;
       renderer.setViewport(x, yy, w, h); renderer.setScissor(x, yy, w, h);
       const cam = C[rc.c].cam;
