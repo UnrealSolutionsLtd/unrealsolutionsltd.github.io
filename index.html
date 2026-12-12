@@ -295,92 +295,8 @@
     </style>
     
     <!-- Google Analytics -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-39LZYGQJL9"></script>
+    <script src="/assets/js/ga.js?v=1"></script>
     <script>
-      window.dataLayer = window.dataLayer || [];
-      function gtag(){dataLayer.push(arguments);}
-      gtag('js', new Date());
-      gtag('config', 'G-39LZYGQJL9', {
-        'anonymize_ip': true,
-        'allow_google_signals': true,
-        'allow_ad_personalization_signals': false
-      });
-
-      // ============================================
-      // UTM TRACKING - Capture traffic source
-      // ============================================
-      (function() {
-        const urlParams = new URLSearchParams(window.location.search);
-        const referrer = document.referrer.toLowerCase();
-        
-        // Detect source from referrer if no UTM params
-        function detectSourceFromReferrer() {
-          if (!referrer) return { source: 'direct', medium: 'none' };
-          
-          // Search engines
-          if (referrer.includes('google.')) return { source: 'google', medium: 'organic' };
-          if (referrer.includes('bing.')) return { source: 'bing', medium: 'organic' };
-          if (referrer.includes('duckduckgo.')) return { source: 'duckduckgo', medium: 'organic' };
-          if (referrer.includes('yahoo.')) return { source: 'yahoo', medium: 'organic' };
-          if (referrer.includes('baidu.')) return { source: 'baidu', medium: 'organic' };
-          if (referrer.includes('yandex.')) return { source: 'yandex', medium: 'organic' };
-          
-          // Social & community
-          if (referrer.includes('reddit.com')) return { source: 'reddit', medium: 'social' };
-          if (referrer.includes('twitter.com') || referrer.includes('x.com')) return { source: 'twitter', medium: 'social' };
-          if (referrer.includes('linkedin.com')) return { source: 'linkedin', medium: 'social' };
-          if (referrer.includes('facebook.com')) return { source: 'facebook', medium: 'social' };
-          if (referrer.includes('discord.com')) return { source: 'discord', medium: 'social' };
-          
-          // Unreal ecosystem
-          if (referrer.includes('unrealengine.com')) return { source: 'unreal_forums', medium: 'referral' };
-          if (referrer.includes('fab.com')) return { source: 'fab', medium: 'marketplace' };
-          
-          // YouTube
-          if (referrer.includes('youtube.com')) return { source: 'youtube', medium: 'video' };
-          
-          // Other referral - extract domain
-          try {
-            const domain = new URL(referrer).hostname.replace('www.', '');
-            return { source: domain, medium: 'referral' };
-          } catch {
-            return { source: 'referral', medium: 'referral' };
-          }
-        }
-        
-        // Check for UTM params first, then fall back to referrer detection
-        const hasUtmParams = urlParams.get('utm_source');
-        const referrerData = detectSourceFromReferrer();
-        
-        const utmData = {
-          utm_source: urlParams.get('utm_source') || referrerData.source,
-          utm_medium: urlParams.get('utm_medium') || referrerData.medium,
-          utm_campaign: urlParams.get('utm_campaign') || 'none',
-          utm_content: urlParams.get('utm_content') || 'none',
-          referrer: referrer || 'direct'
-        };
-        
-        // Store UTM data for session (if new session or has UTM params)
-        const existingData = sessionStorage.getItem('rvr_utm_data');
-        if (!existingData || hasUtmParams) {
-          sessionStorage.setItem('rvr_utm_data', JSON.stringify(utmData));
-        }
-        
-        // Retrieve stored UTM data or use current
-        window.getRVRUtmData = function() {
-          const stored = sessionStorage.getItem('rvr_utm_data');
-          return stored ? JSON.parse(stored) : utmData;
-        };
-        
-        // Set user properties for attribution
-        const utm = window.getRVRUtmData();
-        gtag('set', 'user_properties', {
-          'traffic_source': utm.utm_source,
-          'traffic_medium': utm.utm_medium,
-          'traffic_campaign': utm.utm_campaign
-        });
-      })();
-
       // ============================================
       // EVENT TRACKING FUNCTIONS
       // (buy/checkout + outbound are handled by funnel-analytics.js / GA4)
@@ -435,7 +351,7 @@
       <div class="relative pt-4 sm:pt-0">
         <!-- Shared Navigation -->
         <div id="site-nav" data-logo-path="/assets/logo.png"></div>
-        <script src="/assets/js/nav.js?v=2"></script>
+        <script src="/assets/js/nav.js?v=4"></script>
 
         <!-- Hero: compact title, the 3D viewport is the hero -->
         <div class="pt-20 sm:pt-24 pb-3">
@@ -1730,7 +1646,7 @@ Recorder-><span class="text-green-400">StartRecordingRenderTarget</span>(
       });
     </script>
     <!-- Standardized GA4 funnel instrumentation -->
-    <script src="/assets/js/funnel-analytics.js" defer></script>
+    <script src="/assets/js/funnel-analytics.js?v=2" defer></script>
     <!-- Floating Discord support widget -->
     <script src="/assets/js/discord-widget.js" defer></script>
   </body>

@@ -12,6 +12,7 @@
 
   const NAV_ITEMS = [
     { href: '/products/', label: 'Products' },
+    { href: '/training/', label: 'Training' },
     { href: '/licensing.html', label: 'Pricing' },
     { href: '/docs/', label: 'Docs' },
     { href: '/insights/', label: 'Insights' },
@@ -144,7 +145,7 @@
         s.defer = true;
         document.head.appendChild(s);
       }
-      loadSharedScript('/assets/js/funnel-analytics.js');
+      loadSharedScript('/assets/js/funnel-analytics.js?v=2');
       loadSharedScript('/assets/js/content-cta.js');
 
       // Initialize when DOM is ready

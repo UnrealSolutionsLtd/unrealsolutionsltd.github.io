@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="referrer" content="origin">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>See What the Trainee Saw | Headset Video for VR Training Debrief | RVR</title>
+  <meta name="description" content="Record the trainee's view inside your VR training app, on the headset. Save the last 60 seconds after a mistake. Trainee and instructor cameras in one MP4. Works offline.">
+  <link rel="canonical" href="https://unrealsolutions.com/training/">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://unrealsolutions.com/training/">
+  <meta property="og:title" content="See what the trainee saw">
+  <meta property="og:description" content="Video recorded inside your training app, on the headset. Saved as a standard MP4.">
+  <meta property="og:image" content="https://unrealsolutions.com/assets/rvr_logo_social.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="robots" content="index, follow">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon/favicon-32x32.png">
+  <link rel="shortcut icon" href="/assets/favicon/favicon.ico">
+  <meta name="theme-color" content="#000000">
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Analytics -->
+  <script src="/assets/js/ga.js?v=1"></script>
+
+  <style>
+    :root { --rec:#f5a623; --ink:#0b0d12; }
+    body { background:#07090d; }
+    .card { background:linear-gradient(180deg,#111520,#0c0f16); border:1px solid #1f2533; border-radius:18px; }
+    .tag { display:inline-flex; align-items:center; gap:.4rem; padding:.3rem .7rem; border-radius:999px; border:1px solid #2a3142; background:#0f131c; color:#cbd5e1; font-size:.8rem; }
+    .dot { width:.5rem; height:.5rem; border-radius:99px; background:var(--rec); box-shadow:0 0 10px var(--rec); }
+    .kicker { font-size:.72rem; letter-spacing:.16em; text-transform:uppercase; color:#f5a623; font-weight:700; }
+    .src { font-size:.72rem; color:#6b7280; }
+    .src a { color:#8b95a7; text-decoration:underline; text-underline-offset:2px; }
+    .src a:hover { color:#cbd5e1; }
+    .blink { animation:blink 1.2s steps(1) infinite; }
+    @keyframes blink { 50% { opacity:0; } }
+    .slide { animation:slide 6s linear infinite; }
+    @keyframes slide { from { transform:translateX(0); } to { transform:translateX(120px); } }
+    .flow-dash { stroke-dasharray:6 6; animation:dash 1.2s linear infinite; }
+    @keyframes dash { to { stroke-dashoffset:-12; } }
+    @media (prefers-reduced-motion: reduce) { .blink,.slide,.flow-dash { animation:none; } }
+    .num { font-variant-numeric:tabular-nums; }
+  </style>
+</head>
+<body class="text-gray-200 antialiased">
+
+  <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <div id="site-nav" data-logo-path="/assets/logo.png" class="pt-4 sm:pt-0"></div>
+    <script src="/assets/js/nav.js?v=4"></script>
+  </div>
+
+  <!-- ============ HERO ============ -->
+  <section class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 pt-10 sm:pt-20 pb-12">
+    <div class="grid lg:grid-cols-2 gap-10 items-center">
+      <div>
+        <p class="kicker mb-4">For VR and simulation training teams</p>
+        <h1 class="text-4xl sm:text-6xl font-extrabold tracking-tight text-white leading-[1.05]">See what the<br>trainee saw.</h1>
+        <p class="mt-5 text-lg sm:text-xl text-gray-400 max-w-xl">Video recorded inside your training app, on the headset. Saved as a standard MP4.</p>
+        <div class="mt-6 flex flex-wrap gap-2">
+          <span class="tag"><span class="dot"></span>Starts from the app</span>
+          <span class="tag"><span class="dot"></span>Last 60 seconds on demand</span>
+          <span class="tag"><span class="dot"></span>Works offline</span>
+        </div>
+        <div class="mt-8 flex flex-col sm:flex-row gap-3">
+          <a href="https://buy.stripe.com/28E00keo69T54zHe7xdIA0d" data-cta-position="training_hero"
+             class="inline-flex justify-center items-center px-6 py-3 rounded-xl font-semibold text-white shadow-lg" style="background:linear-gradient(135deg,#2563eb,#4f46e5)">Buy Standard · $299</a>
+          <a href="mailto:business@unrealsolutions.com?subject=RVR%20evaluation%20build%20(training)" data-funnel-event="generate_lead" data-lead-type="evaluation_request" data-cta-location="training_hero"
+             class="inline-flex justify-center items-center px-6 py-3 rounded-xl font-semibold text-indigo-300 border border-indigo-500/40 hover:bg-indigo-500/10">Request an evaluation build</a>
+        </div>
+        <p class="mt-4 text-xs text-gray-500">A recording component your developers add to the training app. Apps built with Unreal Engine 5.3 to 5.9.</p>
+      </div>
+
+      <!-- Hero drawing: headset -> trainee view -> MP4 on device -->
+      <div class="card p-4 sm:p-6">
+        <svg viewBox="0 0 560 380" class="w-full h-auto" role="img" aria-label="Headset view recorded to an MP4 file on the device">
+          <defs>
+            <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a5a86"/><stop offset="1" stop-color="#a9bccd"/></linearGradient>
+            <linearGradient id="floor" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5b6068"/><stop offset="1" stop-color="#2b2f36"/></linearGradient>
+            <clipPath id="pov"><rect x="210" y="40" width="320" height="200" rx="10"/></clipPath>
+          </defs>
+          <!-- headset -->
+          <g transform="translate(20,95)">
+            <rect x="0" y="20" width="150" height="80" rx="30" fill="#1b2130" stroke="#3b4458" stroke-width="2"/>
+            <rect x="14" y="34" width="122" height="52" rx="22" fill="#0b0e15"/>
+            <circle cx="48" cy="60" r="16" fill="#141a26" stroke="#2c3448"/>
+            <circle cx="102" cy="60" r="16" fill="#141a26" stroke="#2c3448"/>
+            <path d="M0 55 C -18 55 -18 20 10 12 L 140 12 C 168 20 168 55 150 55" fill="none" stroke="#3b4458" stroke-width="6" stroke-linecap="round"/>
+            <circle cx="138" cy="30" r="5" fill="#f5a623" class="blink"/>
+            <text x="75" y="130" fill="#9ca3af" font-size="13" text-anchor="middle" font-family="system-ui">Trainee headset</text>
+          </g>
+          <!-- beam -->
+          <path d="M175 140 L210 50 M175 160 L210 230" stroke="#f5a623" stroke-opacity=".5" stroke-width="1.5" stroke-dasharray="4 4"/>
+          <!-- POV frame -->
+          <g clip-path="url(#pov)">
+            <rect x="210" y="40" width="320" height="130" fill="url(#sky)"/>
+            <rect x="210" y="170" width="320" height="70" fill="url(#floor)"/>
+            <!-- workbench + valve -->
+            <rect x="300" y="138" width="170" height="44" fill="#6b7280"/>
+            <rect x="300" y="132" width="170" height="8" fill="#9ca3af"/>
+            <rect x="372" y="98" width="10" height="36" fill="#9aa3ae"/>
+            <circle cx="377" cy="96" r="18" fill="none" stroke="#e11d48" stroke-width="6"/>
+            <path d="M359 96 H395 M377 78 V114" stroke="#e11d48" stroke-width="4"/>
+            <!-- gauge -->
+            <circle cx="440" cy="110" r="14" fill="#e5e7eb" stroke="#4b5563" stroke-width="3"/>
+            <path d="M440 110 L449 102" stroke="#111827" stroke-width="2.5"/>
+            <!-- trainee hand -->
+            <path d="M262 240 C 268 205 300 196 322 206 L 350 200 C 360 198 362 210 352 214 L 336 220 C 344 232 330 244 300 240 Z" fill="#d6b49a" stroke="#a07f68" stroke-width="2"/>
+          </g>
+          <rect x="210" y="40" width="320" height="200" rx="10" fill="none" stroke="#f5a623" stroke-width="3"/>
+          <rect x="210" y="22" width="130" height="20" rx="4" fill="#f5a623"/>
+          <text x="219" y="36" font-size="12" font-weight="700" fill="#111" font-family="system-ui">Trainee view</text>
+          <circle cx="228" cy="58" r="5" fill="#ef4444" class="blink"/>
+          <text x="238" y="62" font-size="11" fill="#fff" font-family="ui-monospace,monospace">REC</text>
+          <text x="520" y="62" font-size="11" fill="#fff" text-anchor="end" font-family="ui-monospace,monospace" class="num">00:04:12</text>
+          <!-- file card -->
+          <g transform="translate(250,268)">
+            <rect width="240" height="84" rx="12" fill="#0f131c" stroke="#2a3142"/>
+            <rect x="14" y="14" width="40" height="52" rx="6" fill="#1e2534" stroke="#3b4458"/>
+            <path d="M28 30 L44 40 L28 50 Z" fill="#f5a623"/>
+            <text x="68" y="34" font-size="14" font-weight="700" fill="#fff" font-family="ui-monospace,monospace">session_014.mp4</text>
+            <text x="68" y="54" font-size="12" fill="#9ca3af" font-family="system-ui">Saved on the headset · H.264 · audio</text>
+          </g>
+          <path d="M370 240 V266" stroke="#f5a623" stroke-width="2" class="flow-dash"/>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ PROBLEM ============ -->
+  <section class="border-t border-gray-800/80 py-16">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <p class="kicker mb-3">The gap</p>
+      <h2 class="text-3xl sm:text-4xl font-bold text-white mb-10">Today the headset view gets lost.</h2>
+
+      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
+        <!-- A: room camera -->
+        <div class="card p-5 flex flex-col">
+          <svg viewBox="0 0 240 150" class="w-full h-auto mb-4" aria-hidden="true">
+            <rect x="10" y="20" width="44" height="28" rx="5" fill="#1e2534" stroke="#4b5563" stroke-width="2"/>
+            <circle cx="40" cy="34" r="8" fill="#0b0e15" stroke="#6b7280" stroke-width="2"/>
+            <path d="M54 34 L150 70 M54 34 L150 125" stroke="#6b7280" stroke-dasharray="4 4"/>
+            <circle cx="170" cy="66" r="16" fill="#d6b49a"/>
+            <rect x="156" y="58" width="30" height="13" rx="5" fill="#1b2130" stroke="#4b5563"/>
+            <path d="M150 140 C 150 100 190 100 190 140" fill="#374151"/>
+            <g transform="translate(196,14)"><circle r="20" cx="20" cy="20" fill="#0f131c" stroke="#ef4444" stroke-width="2"/><text x="20" y="27" text-anchor="middle" font-size="20" font-weight="800" fill="#ef4444" font-family="system-ui">?</text></g>
+          </svg>
+          <h3 class="font-semibold text-white mb-1">Room cameras film the person.</h3>
+          <p class="text-sm text-gray-400">They can't see inside the headset.</p>
+        </div>
+
+        <!-- B: casting -->
+        <div class="card p-5 flex flex-col">
+          <svg viewBox="0 0 240 150" class="w-full h-auto mb-4" aria-hidden="true">
+            <rect x="10" y="60" width="60" height="32" rx="12" fill="#1b2130" stroke="#4b5563" stroke-width="2"/>
+            <g transform="translate(92,46)" stroke="#6b7280" stroke-width="3" fill="none" stroke-linecap="round">
+              <path d="M8 26 a24 24 0 0 1 40 0"/><path d="M15 33 a14 14 0 0 1 26 0"/><circle cx="28" cy="40" r="2.5" fill="#6b7280"/>
+            </g>
+            <path d="M92 40 L148 96" stroke="#ef4444" stroke-width="4" stroke-linecap="round"/>
+            <rect x="162" y="44" width="70" height="46" rx="4" fill="#0b0e15" stroke="#4b5563" stroke-width="2"/>
+            <path d="M170 52 L224 82 M224 52 L170 82" stroke="#374151" stroke-width="2"/>
+            <rect x="190" y="90" width="14" height="10" fill="#4b5563"/>
+          </svg>
+          <h3 class="font-semibold text-white mb-1">Live casting needs the network.</h3>
+          <p class="text-sm text-gray-400">Native casting fails on Wi-Fi that blocks peer-to-peer. Browser casting has no audio.</p>
+          <p class="src mt-auto pt-3">Source: <a href="https://help.managexr.com/en/articles/10948871-casting-and-screen-viewing-options-for-xr-devices" target="_blank" rel="noopener">ManageXR help</a></p>
+        </div>
+
+        <!-- C: button combo -->
+        <div class="card p-5 flex flex-col">
+          <svg viewBox="0 0 240 150" class="w-full h-auto mb-4" aria-hidden="true">
+            <g transform="translate(70,10)">
+              <circle cx="50" cy="38" r="34" fill="none" stroke="#4b5563" stroke-width="6"/>
+              <rect x="34" y="60" width="34" height="76" rx="16" fill="#1b2130" stroke="#4b5563" stroke-width="2"/>
+              <circle cx="51" cy="80" r="7" fill="#f5a623"/>
+              <path d="M68 92 h16 v20 h-16" fill="#f5a623"/>
+            </g>
+            <text x="14" y="52" fill="#f5a623" font-size="12" font-weight="700" font-family="system-ui">hold Home</text>
+            <text x="166" y="118" fill="#f5a623" font-size="12" font-weight="700" font-family="system-ui">+ trigger</text>
+          </svg>
+          <h3 class="font-semibold text-white mb-1">Built-in recording is a button press.</h3>
+          <p class="text-sm text-gray-400">On a Quest in kiosk mode, someone holds Home and the trigger to start, and again to stop.</p>
+          <p class="src mt-auto pt-3">Source: <a href="https://help.arborxr.com/en/articles/8859067-how-to-take-screenshots-and-screen-recordings-on-your-meta-quest-device" target="_blank" rel="noopener">ArborXR help</a></p>
+        </div>
+
+        <!-- D: API policy -->
+        <div class="card p-5 flex flex-col">
+          <svg viewBox="0 0 240 150" class="w-full h-auto mb-4" aria-hidden="true">
+            <rect x="40" y="22" width="120" height="80" rx="8" fill="#0b0e15" stroke="#4b5563" stroke-width="2"/>
+            <path d="M56 86 l24 -26 18 16 22 -30 24 40" fill="none" stroke="#374151" stroke-width="3"/>
+            <g transform="translate(140,62)">
+              <rect x="0" y="22" width="56" height="44" rx="8" fill="#1b2130" stroke="#f5a623" stroke-width="2"/>
+              <path d="M12 22 v-8 a16 16 0 0 1 32 0 v8" fill="none" stroke="#f5a623" stroke-width="4"/>
+              <circle cx="28" cy="44" r="5" fill="#f5a623"/>
+            </g>
+          </svg>
+          <h3 class="font-semibold text-white mb-1">Screen capture is for casting.</h3>
+          <p class="text-sm text-gray-400">Meta allows its capture API only for casting, live streaming and screen sharing, with user consent.</p>
+          <p class="src mt-auto pt-3">Source: <a href="https://developers.meta.com/horizon/documentation/native/native-media-projection/" target="_blank" rel="noopener">Meta developer docs</a></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ HOW IT WORKS ============ -->
+  <section class="border-t border-gray-800/80 py-16">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <p class="kicker mb-3">How it works</p>
+      <h2 class="text-3xl sm:text-4xl font-bold text-white mb-10">Recorded where the picture is made.</h2>
+
+      <div class="card p-4 sm:p-8">
+        <svg viewBox="0 0 1100 330" class="hidden sm:block w-full h-auto" role="img" aria-label="Training app records to MP4 on the device, then to debrief screen, learner record or review library">
+          <!-- Box 1 -->
+          <g transform="translate(10,90)">
+            <rect width="230" height="150" rx="16" fill="#111827" stroke="#334155" stroke-width="2"/>
+            <text x="20" y="34" fill="#94a3b8" font-size="13" font-family="system-ui" letter-spacing="1.5">1 · ON THE HEADSET</text>
+            <text x="20" y="66" fill="#fff" font-size="20" font-weight="700" font-family="system-ui">Training scenario</text>
+            <text x="20" y="92" fill="#9ca3af" font-size="14" font-family="system-ui">Your app, running</text>
+            <text x="20" y="112" fill="#9ca3af" font-size="14" font-family="system-ui">on the device</text>
+          </g>
+          <path d="M244 165 H300" stroke="#f5a623" stroke-width="3" class="flow-dash"/>
+          <path d="M296 157 L308 165 L296 173" fill="#f5a623"/>
+          <!-- Box 2 -->
+          <g transform="translate(312,70)">
+            <rect width="270" height="190" rx="16" fill="#1a1406" stroke="#f5a623" stroke-width="2.5"/>
+            <text x="20" y="34" fill="#f5a623" font-size="13" font-family="system-ui" letter-spacing="1.5">2 · INSIDE THE APP</text>
+            <text x="20" y="66" fill="#fff" font-size="20" font-weight="700" font-family="system-ui">RVR records</text>
+            <g font-family="system-ui" font-size="14" fill="#e5e7eb">
+              <circle cx="28" cy="94" r="4" fill="#f5a623"/><text x="40" y="99">Trainee view</text>
+              <circle cx="28" cy="120" r="4" fill="#f5a623"/><text x="40" y="125">Extra cameras</text>
+              <circle cx="28" cy="146" r="4" fill="#f5a623"/><text x="40" y="151">App audio</text>
+              <circle cx="28" cy="172" r="4" fill="#f5a623"/><text x="40" y="177">Rolling buffer</text>
+            </g>
+          </g>
+          <path d="M586 165 H640" stroke="#f5a623" stroke-width="3" class="flow-dash"/>
+          <path d="M636 157 L648 165 L636 173" fill="#f5a623"/>
+          <!-- Box 3: file -->
+          <g transform="translate(652,105)">
+            <rect width="150" height="120" rx="14" fill="#0f131c" stroke="#334155" stroke-width="2"/>
+            <rect x="20" y="20" width="44" height="56" rx="6" fill="#1e2534" stroke="#475569"/>
+            <path d="M36 36 L54 48 L36 60 Z" fill="#f5a623"/>
+            <text x="20" y="100" fill="#fff" font-size="15" font-weight="700" font-family="ui-monospace,monospace">.mp4</text>
+            <text x="76" y="44" fill="#94a3b8" font-size="12" font-family="system-ui">3 · ON</text>
+            <text x="76" y="62" fill="#94a3b8" font-size="12" font-family="system-ui">DEVICE</text>
+          </g>
+          <!-- branches -->
+          <path d="M806 165 C 850 165 850 55 900 55" stroke="#64748b" stroke-width="2" fill="none"/>
+          <path d="M806 165 H900" stroke="#64748b" stroke-width="2"/>
+          <path d="M806 165 C 850 165 850 275 900 275" stroke="#64748b" stroke-width="2" fill="none"/>
+          <!-- outputs -->
+          <g transform="translate(904,20)">
+            <rect width="186" height="70" rx="12" fill="#111827" stroke="#334155"/>
+            <rect x="14" y="16" width="44" height="30" rx="3" fill="#0b0e15" stroke="#64748b" stroke-width="2"/><rect x="31" y="46" width="10" height="6" fill="#64748b"/>
+            <text x="70" y="32" fill="#fff" font-size="14" font-weight="600" font-family="system-ui">Debrief screen</text>
+            <text x="70" y="52" fill="#94a3b8" font-size="12" font-family="system-ui">play the clip</text>
+          </g>
+          <g transform="translate(904,130)">
+            <rect width="186" height="70" rx="12" fill="#111827" stroke="#334155"/>
+            <rect x="16" y="14" width="34" height="42" rx="4" fill="#0b0e15" stroke="#64748b" stroke-width="2"/><path d="M24 28 h18 M24 36 h18 M24 44 h12" stroke="#64748b" stroke-width="2"/>
+            <text x="64" y="32" fill="#fff" font-size="14" font-weight="600" font-family="system-ui">Learner record</text>
+            <text x="64" y="52" fill="#94a3b8" font-size="12" font-family="system-ui">attach the file</text>
+          </g>
+          <g transform="translate(904,240)">
+            <rect width="186" height="70" rx="12" fill="#111827" stroke="#334155"/>
+            <rect x="14" y="16" width="40" height="34" rx="4" fill="#0b0e15" stroke="#64748b" stroke-width="2"/><path d="M14 26 h40" stroke="#64748b" stroke-width="2"/>
+            <text x="66" y="32" fill="#fff" font-size="14" font-weight="600" font-family="system-ui">Review library</text>
+            <text x="66" y="52" fill="#94a3b8" font-size="12" font-family="system-ui">next to room video</text>
+          </g>
+        </svg>
+        <ol class="sm:hidden space-y-2">
+          <li class="rounded-xl border border-slate-700 bg-gray-900 p-4"><p class="text-[11px] tracking-widest text-slate-400">1 · ON THE HEADSET</p><p class="font-bold text-white text-lg">Training scenario</p></li>
+          <li class="text-center text-amber-400">&#8595;</li>
+          <li class="rounded-xl border-2 border-amber-400 bg-[#1a1406] p-4"><p class="text-[11px] tracking-widest text-amber-400">2 · INSIDE THE APP</p><p class="font-bold text-white text-lg">RVR records</p><p class="text-sm text-gray-300 mt-1">Trainee view · extra cameras · app audio · rolling buffer</p></li>
+          <li class="text-center text-amber-400">&#8595;</li>
+          <li class="rounded-xl border border-slate-700 bg-gray-900 p-4"><p class="text-[11px] tracking-widest text-slate-400">3 · ON DEVICE</p><p class="font-bold text-white text-lg font-mono">.mp4</p></li>
+          <li class="text-center text-slate-500">&#8595;</li>
+          <li class="grid grid-cols-3 gap-2 text-center text-sm"><span class="rounded-lg border border-slate-700 bg-gray-900 p-2 text-white">Debrief screen</span><span class="rounded-lg border border-slate-700 bg-gray-900 p-2 text-white">Learner record</span><span class="rounded-lg border border-slate-700 bg-gray-900 p-2 text-white">Review library</span></li>
+        </ol>
+        <p class="text-sm text-gray-500 mt-4">RVR writes the file on the device. Moving it to a screen, an LMS or a library is done by your app or your device manager.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ FEATURES ============ -->
+  <section class="border-t border-gray-800/80 py-16">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <p class="kicker mb-3">What it does</p>
+      <h2 class="text-3xl sm:text-4xl font-bold text-white mb-10">Four things a debrief needs.</h2>
+
+      <div class="grid lg:grid-cols-2 gap-5">
+        <!-- 1 buffer -->
+        <div class="card p-6">
+          <svg viewBox="0 0 520 170" class="w-full h-auto mb-5" aria-hidden="true">
+            <text x="0" y="18" fill="#94a3b8" font-size="12" font-family="system-ui" letter-spacing="1.5">SESSION</text>
+            <rect x="0" y="34" width="520" height="26" rx="6" fill="#151a25" stroke="#2a3142"/>
+            <g><rect x="250" y="34" width="150" height="26" rx="6" fill="#f5a623" fill-opacity=".25" stroke="#f5a623" stroke-width="2"/></g>
+            <text x="270" y="86" fill="#f5a623" font-size="12" font-weight="700" font-family="system-ui">last 60 s, in memory</text>
+            <line x1="402" y1="24" x2="402" y2="70" stroke="#ef4444" stroke-width="3"/>
+            <circle cx="402" cy="20" r="7" fill="#ef4444"/>
+            <text x="414" y="24" fill="#ef4444" font-size="12" font-weight="700" font-family="system-ui">mistake</text>
+            <path d="M330 100 V128" stroke="#f5a623" stroke-width="2" class="flow-dash"/>
+            <g transform="translate(240,130)">
+              <rect width="200" height="36" rx="8" fill="#0f131c" stroke="#2a3142"/>
+              <path d="M14 10 L26 18 L14 26 Z" fill="#f5a623"/>
+              <text x="36" y="23" fill="#fff" font-size="13" font-family="ui-monospace,monospace">valve_mistake.mp4</text>
+            </g>
+          </svg>
+          <h3 class="text-xl font-semibold text-white mb-2">Save the last 60 seconds.</h3>
+          <p class="text-gray-400">The app keeps recent video in memory. When something happens, it saves that stretch as a clip. Up to 10 minutes back.</p>
+        </div>
+
+        <!-- 2 multicam -->
+        <div class="card p-6">
+          <svg viewBox="0 0 520 170" class="w-full h-auto mb-5" aria-hidden="true">
+            <g font-family="system-ui" font-size="11" font-weight="700">
+              <rect x="110" y="0" width="150" height="82" rx="4" fill="#3a5a86"/><rect x="110" y="52" width="150" height="30" fill="#4b5058"/><circle cx="185" cy="46" r="10" fill="none" stroke="#e11d48" stroke-width="4"/>
+              <rect x="110" y="0" width="80" height="16" fill="#f5a623"/><text x="116" y="12" fill="#111">Trainee view</text>
+              <rect x="264" y="0" width="150" height="82" rx="4" fill="#2d3340"/><rect x="300" y="30" width="80" height="34" fill="#4b5563"/><circle cx="330" cy="40" r="7" fill="#d6b49a"/>
+              <rect x="264" y="0" width="62" height="16" fill="#f5a623"/><text x="270" y="12" fill="#111">Overhead</text>
+              <rect x="110" y="86" width="150" height="82" rx="4" fill="#323846"/><circle cx="210" cy="120" r="12" fill="#d6b49a"/><rect x="198" y="114" width="24" height="9" rx="3" fill="#1b2130"/><path d="M190 168 c0-28 40-28 40 0" fill="#4b5563"/>
+              <rect x="110" y="86" width="72" height="16" fill="#f5a623"/><text x="116" y="98" fill="#111">Instructor</text>
+              <rect x="264" y="86" width="150" height="82" rx="4" fill="#283041"/><rect x="290" y="130" width="100" height="10" fill="#6b7280"/><circle cx="350" cy="118" r="10" fill="#d6b49a"/>
+              <rect x="264" y="86" width="42" height="16" fill="#f5a623"/><text x="270" y="98" fill="#111">Side</text>
+            </g>
+            <rect x="108" y="-2" width="308" height="172" rx="6" fill="none" stroke="#f5a623" stroke-width="2"/>
+            <text x="430" y="90" fill="#9ca3af" font-size="13" font-family="ui-monospace,monospace">= 1 file</text>
+          </svg>
+          <h3 class="text-xl font-semibold text-white mb-2">Trainee and instructor cameras in one file.</h3>
+          <p class="text-gray-400">Several cameras record side by side into one MP4. One file per session to review.</p>
+        </div>
+
+        <!-- 3 auto start -->
+        <div class="card p-6">
+          <svg viewBox="0 0 520 150" class="w-full h-auto mb-5" aria-hidden="true">
+            <line x1="20" y1="80" x2="500" y2="80" stroke="#2a3142" stroke-width="4"/>
+            <g transform="translate(40,40)">
+              <path d="M0 0 V80" stroke="#94a3b8" stroke-width="3"/><path d="M0 2 h34 l-8 10 l8 10 h-34" fill="#22c55e"/>
+              <text x="-4" y="100" fill="#9ca3af" font-size="12" font-family="system-ui">Scenario starts</text>
+            </g>
+            <rect x="80" y="70" width="360" height="20" rx="10" fill="#f5a623" fill-opacity=".18" stroke="#f5a623"/>
+            <circle cx="96" cy="80" r="5" fill="#ef4444" class="blink"/>
+            <text x="108" y="85" fill="#f5a623" font-size="12" font-weight="700" font-family="ui-monospace,monospace">REC</text>
+            <g transform="translate(450,40)">
+              <path d="M0 0 V80" stroke="#94a3b8" stroke-width="3"/><path d="M0 2 h34 l-8 10 l8 10 h-34" fill="#e5e7eb"/>
+              <text x="-30" y="100" fill="#9ca3af" font-size="12" font-family="system-ui">Scenario ends</text>
+            </g>
+            <g transform="translate(220,6)"><rect width="110" height="34" rx="8" fill="#0f131c" stroke="#2a3142"/><text x="55" y="22" fill="#9ca3af" font-size="12" text-anchor="middle" font-family="system-ui">no button press</text></g>
+          </svg>
+          <h3 class="text-xl font-semibold text-white mb-2">Starts with the session.</h3>
+          <p class="text-gray-400">The app starts and stops recording. Nobody has to remember. Hands stay on the task.</p>
+        </div>
+
+        <!-- 4 offline -->
+        <div class="card p-6">
+          <svg viewBox="0 0 520 150" class="w-full h-auto mb-5" aria-hidden="true">
+            <g transform="translate(150,30)">
+              <rect x="0" y="20" width="150" height="76" rx="28" fill="#1b2130" stroke="#3b4458" stroke-width="2"/>
+              <rect x="14" y="34" width="122" height="48" rx="20" fill="#0b0e15"/>
+              <g transform="translate(52,36)"><path d="M23 0 L46 9 V25 C46 38 35 46 23 50 C11 46 0 38 0 25 V9 Z" fill="#f5a623" fill-opacity=".2" stroke="#f5a623" stroke-width="2.5"/><path d="M14 25 l7 7 l12 -14" stroke="#f5a623" stroke-width="3" fill="none"/></g>
+            </g>
+            <g transform="translate(360,40)" stroke="#6b7280" stroke-width="3" fill="none" stroke-linecap="round">
+              <path d="M12 46 a20 20 0 0 1 2-38 a26 26 0 0 1 48 6 a18 18 0 0 1 4 32 z"/>
+              <path d="M4 4 L74 62" stroke="#ef4444"/>
+            </g>
+            <text x="360" y="128" fill="#9ca3af" font-size="12" font-family="system-ui">no upload needed</text>
+          </svg>
+          <h3 class="text-xl font-semibold text-white mb-2">Stays on the device.</h3>
+          <p class="text-gray-400">Works offline. Nothing leaves the headset unless your app sends it.</p>
+        </div>
+      </div>
+
+      <!-- small extras -->
+      <div class="grid sm:grid-cols-2 gap-5 mt-5">
+        <div class="card p-5 flex items-center gap-5">
+          <svg viewBox="0 0 80 60" class="w-20 flex-shrink-0" aria-hidden="true"><path d="M6 22 h14 l16 -14 v44 l-16 -14 h-14 z" fill="#f5a623"/><path d="M48 18 a16 16 0 0 1 0 24 M56 10 a28 28 0 0 1 0 40" stroke="#f5a623" stroke-width="4" fill="none" stroke-linecap="round"/></svg>
+          <div><h3 class="font-semibold text-white">App audio in the same file</h3><p class="text-sm text-gray-400">Alarms, voice prompts and sounds the trainee heard.</p></div>
+        </div>
+        <div class="card p-5 flex items-center gap-5">
+          <svg viewBox="0 0 120 60" class="w-28 flex-shrink-0" aria-hidden="true">
+            <rect x="0" y="6" width="26" height="48" rx="3" fill="#3a5a86"/>
+            <rect x="30" y="6" width="26" height="48" rx="3" fill="url(#dgrad)"/>
+            <rect x="60" y="6" width="26" height="48" rx="3" fill="#0b0e15"/><rect x="64" y="24" width="10" height="20" fill="#22d3ee"/><rect x="76" y="14" width="8" height="30" fill="#f43f5e"/>
+            <rect x="90" y="6" width="26" height="48" rx="3" fill="#6d5bd0"/>
+            <defs><linearGradient id="dgrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#111"/><stop offset="1" stop-color="#ddd"/></linearGradient></defs>
+          </svg>
+          <div><h3 class="font-semibold text-white">Depth and object mask passes</h3><p class="text-sm text-gray-400">For research and scoring pipelines. Colour, depth, mask, normals.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ DATA + VIDEO ============ -->
+  <section class="border-t border-gray-800/80 py-16">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <p class="kicker mb-3">Keep your analytics</p>
+      <h2 class="text-3xl sm:text-4xl font-bold text-white mb-10">Data shows where they moved. Video shows what they saw.</h2>
+
+      <div class="card p-4 sm:p-8">
+        <svg viewBox="0 0 1000 300" class="w-full h-auto" role="img" aria-label="Tracking data replay next to recorded video">
+          <!-- data panel -->
+          <g transform="translate(0,20)">
+            <rect width="420" height="240" rx="14" fill="#0b0f17" stroke="#334155"/>
+            <text x="20" y="32" fill="#94a3b8" font-size="13" font-family="system-ui" letter-spacing="1.5">TRACKING DATA</text>
+            <g stroke="#1f2937">
+              <path d="M20 60 H400 M20 100 H400 M20 140 H400 M20 180 H400 M20 220 H400"/>
+              <path d="M60 50 V230 M140 50 V230 M220 50 V230 M300 50 V230 M380 50 V230"/>
+            </g>
+            <path d="M50 210 C 110 200 120 120 190 130 S 300 90 330 120" fill="none" stroke="#6366f1" stroke-width="3" stroke-dasharray="2 7" stroke-linecap="round"/>
+            <circle cx="330" cy="120" r="9" fill="#6366f1"/>
+            <path d="M330 120 L390 80 L392 150 Z" fill="#6366f1" fill-opacity=".25"/>
+            <rect x="300" y="186" width="96" height="30" rx="6" fill="#111827" stroke="#334155"/>
+            <text x="348" y="206" fill="#c7d2fe" font-size="12" text-anchor="middle" font-family="ui-monospace,monospace">gaze · path</text>
+          </g>
+          <!-- plus -->
+          <g transform="translate(470,140)"><circle r="26" cx="30" cy="0" fill="#111827" stroke="#334155"/><path d="M18 0 H42 M30 -12 V12" stroke="#fff" stroke-width="4" stroke-linecap="round"/></g>
+          <!-- video panel -->
+          <g transform="translate(560,20)">
+            <rect width="420" height="240" rx="14" fill="#3a5a86"/>
+            <rect y="150" width="420" height="90" fill="#4b5058"/>
+            <rect x="110" y="120" width="220" height="56" fill="#6b7280"/><rect x="110" y="114" width="220" height="8" fill="#9ca3af"/>
+            <circle cx="210" cy="82" r="24" fill="none" stroke="#e11d48" stroke-width="8"/><rect x="204" y="104" width="12" height="20" fill="#9aa3ae"/>
+            <path d="M40 240 C 50 196 90 186 118 198 L150 190 C 162 188 164 202 152 206 L 134 214 C 142 228 124 240 96 240 Z" fill="#d6b49a"/>
+            <rect width="420" height="240" rx="14" fill="none" stroke="#f5a623" stroke-width="3"/>
+            <rect x="0" y="-18" width="70" height="20" rx="4" fill="#f5a623"/><text x="10" y="-4" fill="#111" font-size="12" font-weight="700" font-family="system-ui">VIDEO</text>
+          </g>
+        </svg>
+        <div class="grid sm:grid-cols-2 gap-6 mt-6">
+          <p class="text-gray-400">Flight debrief tools already put the two side by side. HENSOLDT MAG Debrief mixes video, audio, flight data and 2D/3D views, synced.
+            <span class="src block mt-1">Source: <a href="https://www.hensoldt.net/products/mag-debrief-flight-debriefing-tool" target="_blank" rel="noopener">HENSOLDT</a></span></p>
+          <p class="text-gray-400">RVR is not an analytics tool. It adds the video. Keep the tracking and scoring you use today.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ A TRAINING DAY ============ -->
+  <section class="border-t border-gray-800/80 py-16">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <p class="kicker mb-3">Where it fits</p>
+      <h2 class="text-3xl sm:text-4xl font-bold text-white mb-10">One session, five moments.</h2>
+      <ol class="grid sm:grid-cols-2 lg:grid-cols-5 gap-4">
+        <li class="card p-5">
+          <svg viewBox="0 0 48 48" class="w-12 h-12 mb-3" fill="none" stroke="#f5a623" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 34 V14 a4 4 0 0 1 4-4 h24 a4 4 0 0 1 4 4 v14 a4 4 0 0 1-4 4 H16 l-8 6z"/><circle cx="24" cy="21" r="5"/></svg>
+          <p class="text-xs text-gray-500 mb-1 num">01</p><h3 class="font-semibold text-white">Scenario starts</h3><p class="text-sm text-gray-400 mt-1">Recording begins with it.</p>
+        </li>
+        <li class="card p-5">
+          <svg viewBox="0 0 48 48" class="w-12 h-12 mb-3" fill="none" stroke="#f5a623" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M24 6 L44 40 H4 Z"/><path d="M24 18 v10 M24 34 v.5"/></svg>
+          <p class="text-xs text-gray-500 mb-1 num">02</p><h3 class="font-semibold text-white">A mistake happens</h3><p class="text-sm text-gray-400 mt-1">The app saves the last 60 s.</p>
+        </li>
+        <li class="card p-5">
+          <svg viewBox="0 0 48 48" class="w-12 h-12 mb-3" fill="none" stroke="#f5a623" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="8" width="40" height="26" rx="3"/><path d="M20 15 l10 6 -10 6z" fill="#f5a623"/><path d="M16 42 h16 M24 34 v8"/></svg>
+          <p class="text-xs text-gray-500 mb-1 num">03</p><h3 class="font-semibold text-white">Debrief</h3><p class="text-sm text-gray-400 mt-1">Play the clip on the room screen.</p>
+        </li>
+        <li class="card p-5">
+          <svg viewBox="0 0 48 48" class="w-12 h-12 mb-3" fill="none" stroke="#f5a623" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4 h18 l8 8 v32 H12z"/><path d="M30 4 v8 h8 M18 24 h14 M18 31 h14 M18 38 h8"/></svg>
+          <p class="text-xs text-gray-500 mb-1 num">04</p><h3 class="font-semibold text-white">Record</h3><p class="text-sm text-gray-400 mt-1">Attach the MP4 to the learner's file.</p>
+        </li>
+        <li class="card p-5">
+          <svg viewBox="0 0 48 48" class="w-12 h-12 mb-3" fill="none" stroke="#f5a623" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="24" cy="24" r="18"/><path d="M24 14 v10 l7 5"/></svg>
+          <p class="text-xs text-gray-500 mb-1 num">05</p><h3 class="font-semibold text-white">Later</h3><p class="text-sm text-gray-400 mt-1">The trainee rewatches their own view.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- ============ IS / IS NOT + PLATFORMS ============ -->
+  <section class="border-t border-gray-800/80 py-16">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 grid lg:grid-cols-2 gap-5">
+      <div class="card p-6">
+        <h2 class="text-2xl font-bold text-white mb-5">What it is</h2>
+        <ul class="space-y-3">
+          <li class="flex gap-3"><svg class="w-5 h-5 mt-0.5 text-green-400 flex-shrink-0" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg><span>A recording component inside your training app</span></li>
+          <li class="flex gap-3"><svg class="w-5 h-5 mt-0.5 text-green-400 flex-shrink-0" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg><span>Standard H.264 MP4 files, on the device</span></li>
+          <li class="flex gap-3"><svg class="w-5 h-5 mt-0.5 text-green-400 flex-shrink-0" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg><span>One-time licence, no per-seat fee</span></li>
+        </ul>
+        <h2 class="text-2xl font-bold text-white mt-8 mb-5">What it is not</h2>
+        <ul class="space-y-3 text-gray-400">
+          <li class="flex gap-3"><svg class="w-5 h-5 mt-0.5 text-gray-500 flex-shrink-0" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg><span>A debrief platform or LMS</span></li>
+          <li class="flex gap-3"><svg class="w-5 h-5 mt-0.5 text-gray-500 flex-shrink-0" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg><span>An analytics dashboard</span></li>
+          <li class="flex gap-3"><svg class="w-5 h-5 mt-0.5 text-gray-500 flex-shrink-0" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg><span>A cloud service</span></li>
+        </ul>
+      </div>
+
+      <div class="card p-6">
+        <h2 class="text-2xl font-bold text-white mb-5">Runs on</h2>
+        <div class="grid grid-cols-2 gap-3">
+          <div class="rounded-xl border border-gray-700/60 bg-black/30 p-4"><p class="font-semibold text-white">Meta Quest · Android</p><p class="text-xs text-gray-500 font-mono mt-1">MediaCodec</p></div>
+          <div class="rounded-xl border border-gray-700/60 bg-black/30 p-4"><p class="font-semibold text-white">Windows PC VR</p><p class="text-xs text-gray-500 font-mono mt-1">Media Foundation</p></div>
+          <div class="rounded-xl border border-gray-700/60 bg-black/30 p-4"><p class="font-semibold text-white">iOS · Mac</p><p class="text-xs text-gray-500 font-mono mt-1">AVFoundation</p></div>
+          <div class="rounded-xl border border-gray-700/60 bg-black/30 p-4"><p class="font-semibold text-white">Linux</p><p class="text-xs text-gray-500 font-mono mt-1">OpenH264</p></div>
+        </div>
+        <p class="text-sm text-gray-400 mt-5">Hardware encoders on each platform. No FFmpeg, no extra software on the device.</p>
+        <p class="text-sm text-gray-500 mt-2">For training apps built with Unreal Engine 5.3 to 5.9. <a href="/docs/products/runtime-video-recorder/" class="text-indigo-400 hover:text-indigo-300">Developer docs</a></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ PRICING ============ -->
+  <section id="pricing" class="border-t border-gray-800/80 py-16">
+    <div class="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
+      <h2 class="text-3xl sm:text-4xl font-bold text-white mb-10 text-center">One licence. No seats.</h2>
+      <div class="grid md:grid-cols-2 gap-5">
+        <div class="card p-7 flex flex-col">
+          <h3 class="text-xl font-bold text-white">Standard</h3>
+          <p class="text-gray-400 text-sm mt-1">Ship it inside your app. Unlimited developers. Never expires.</p>
+          <p class="text-5xl font-extrabold text-white mt-6">$299</p>
+          <p class="text-sm text-gray-500 mt-1">one time</p>
+          <a href="https://buy.stripe.com/28E00keo69T54zHe7xdIA0d" data-cta-position="training_pricing"
+             class="mt-8 block text-center px-6 py-3 rounded-xl font-semibold text-white" style="background:linear-gradient(135deg,#2563eb,#4f46e5)">Buy Standard</a>
+        </div>
+        <div class="card p-7 flex flex-col">
+          <h3 class="text-xl font-bold text-white">Perpetual</h3>
+          <p class="text-gray-400 text-sm mt-1">For sim programmes and integrators. Full C++ source.</p>
+          <p class="text-5xl font-extrabold text-white mt-6">Quote</p>
+          <p class="text-sm text-gray-500 mt-1">evaluation build on request</p>
+          <a href="mailto:business@unrealsolutions.com?subject=RVR%20evaluation%20build%20(training)" data-funnel-event="generate_lead" data-lead-type="evaluation_request" data-cta-location="training_pricing"
+             class="mt-8 block text-center px-6 py-3 rounded-xl font-semibold text-indigo-300 border border-indigo-500/40 hover:bg-indigo-500/10">Request an evaluation build</a>
+        </div>
+      </div>
+      <p class="text-center text-sm text-gray-500 mt-6"><a href="/licensing.html" class="text-indigo-400 hover:text-indigo-300">Full licence comparison</a></p>
+    </div>
+  </section>
+
+  <!-- ============ SOURCES ============ -->
+  <section class="border-t border-gray-800/80 py-10">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 src">
+      <p class="mb-2 text-gray-500 font-semibold">Sources, checked December 2026</p>
+      <ul class="space-y-1">
+        <li><a href="https://help.managexr.com/en/articles/10948871-casting-and-screen-viewing-options-for-xr-devices" target="_blank" rel="noopener">ManageXR: Casting and screen viewing options for XR devices</a></li>
+        <li><a href="https://help.arborxr.com/en/articles/8859067-how-to-take-screenshots-and-screen-recordings-on-your-meta-quest-device" target="_blank" rel="noopener">ArborXR: Screenshots and screen recordings on Meta Quest</a></li>
+        <li><a href="https://developers.meta.com/horizon/documentation/native/native-media-projection/" target="_blank" rel="noopener">Meta: MediaProjection API policy</a></li>
+        <li><a href="https://www.hensoldt.net/products/mag-debrief-flight-debriefing-tool" target="_blank" rel="noopener">HENSOLDT: MAG Debrief</a></li>
+      </ul>
+      <p class="mt-4">Product names belong to their owners. They are cited to describe current practice, not to imply endorsement.</p>
+    </div>
+  </section>
+
+  <footer class="border-t border-gray-800/80 py-8 text-center text-sm text-gray-500">
+    © Unreal Solutions Ltd · <a href="/" class="hover:text-gray-300">Runtime Video Recorder</a> · <a href="/privacy.html" class="hover:text-gray-300">Privacy</a>
+  </footer>
+
+  <script src="/assets/js/funnel-analytics.js?v=2" defer></script>
+  <script src="/assets/js/discord-widget.js" defer></script>
+</body>
+</html>

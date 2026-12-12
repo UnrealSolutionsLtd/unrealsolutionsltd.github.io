@@ -58,12 +58,14 @@ jobs:
           cp video.html deploy/ || true
           cp sitemap.xml deploy/ || true
           cp llms.txt deploy/ || true
+          cp robots.txt deploy/ || true
           cp CNAME deploy/ || true
           cp -r assets deploy/ || true
           cp -r scripts deploy/ || true
           cp -r products deploy/ || true
           cp -r insights deploy/ || true
           cp -r use-cases deploy/ || true
+          cp -r training deploy/ || true
           cp -r agents deploy/ || true
           cp -r rvr deploy/ || true
           cp -r two-on-one deploy/ || true

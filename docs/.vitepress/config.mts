@@ -16,6 +16,10 @@ export default defineConfig({
   },
   
   head: [
+    // Shared GA loader (served from the main site at /assets/js/ga.js).
+    // SPA route changes are counted by GA4 enhanced measurement (history events).
+    ['script', { src: '/assets/js/ga.js?v=1' }],
+    ['script', { src: '/assets/js/funnel-analytics.js?v=2', defer: '' }],
     ['link', { rel: 'icon', href: '/assets/favicon/favicon.ico' }],
     ['link', { rel: 'apple-touch-icon', sizes: '180x180', href: '/assets/favicon/apple-touch-icon.png' }],
     ['meta', { name: 'theme-color', content: '#5f67ee' }],
