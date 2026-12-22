@@ -191,7 +191,7 @@
 
   // ---------- shell (built once; the 3D canvas lives in .cg-3d) ----------
   var stage = root.querySelector('.cg-stage');
-  var BUY_URL = 'https://buy.stripe.com/28E00keo69T54zHe7xdIA0d';
+  var BUY_URL = 'https://buy.stripe.com/dRmbJ2a7Q5CP7LT1kLdIA0h';
   var SHOW = [
     ['node', 'Blueprint node', true],
     ['specs', 'Specs & encoders', true],
@@ -205,7 +205,8 @@
         '<div class="cg-tabs" role="tablist" aria-label="Use cases"></div>' +
         '<div class="cg-buy">' +
           '<a class="cg-demo" href="https://youtu.be/dmlnrD67Wx8" target="_blank" rel="noopener noreferrer"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8zM9.5 15.6V8.4l6.3 3.6z"/></svg>Demo</a>' +
-          '<a class="cg-play" href="' + BUY_URL + '" data-cta-position="viewport"><svg width="13" height="13" viewBox="0 0 12 12"><path d="M2 1l9 5-9 5z" fill="currentColor"/></svg>Buy for $299</a>' +
+          '<a class="cg-incl" href="#licensing">What&rsquo;s included</a>' +
+          '<a class="cg-play" href="' + BUY_URL + '" data-cta-position="viewport"><svg width="13" height="13" viewBox="0 0 12 12"><path d="M2 1l9 5-9 5z" fill="currentColor"/></svg>Buy for $99</a>' +
         '</div>' +
       '</div>' +
       '<div class="cg-vp">' +
@@ -248,6 +249,10 @@
       vpEl.classList.toggle('cg-hide-' + cb.dataset.show, !cb.checked);
       if (typeof gtag === 'function') gtag('event', 'select_content', { content_type: 'viewport_show_flag', item_id: cb.dataset.show + (cb.checked ? '_on' : '_off') });
     });
+  });
+
+  stage.querySelector('.cg-incl').addEventListener('click', function () {
+    if (typeof gtag === 'function') gtag('event', 'select_content', { content_type: 'pricing_link', item_id: 'whats_included' });
   });
 
   var nodeHost = stage.querySelector('.cg-nodehost');

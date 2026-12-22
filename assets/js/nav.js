@@ -145,7 +145,7 @@
         s.defer = true;
         document.head.appendChild(s);
       }
-      loadSharedScript('/assets/js/funnel-analytics.js?v=2');
+      loadSharedScript('/assets/js/funnel-analytics.js?v=3');
       loadSharedScript('/assets/js/content-cta.js');
 
       // Initialize when DOM is ready

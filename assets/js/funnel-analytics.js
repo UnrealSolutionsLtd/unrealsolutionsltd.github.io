@@ -22,6 +22,8 @@
 
   // --- Product catalog, keyed by the Stripe Payment Link id ----------------
   var CHECKOUTS = [
+    { match: 'dRmbJ2a7Q5CP7LT1kLdIA0h', item_id: 'rvr_standard',     item_name: 'RVR Standard License', price: 99,    plan: 'one_time' },
+    // Old $299 link (until 2026-12-22), still hit from cached pages.
     { match: '28E00keo69T54zHe7xdIA0d', item_id: 'rvr_standard',     item_name: 'RVR Standard License', price: 299,   plan: 'one_time' }
   ];
   var STRIPE_HOST = 'buy.stripe.com'; // any other Stripe link is still tracked, as rvr_unknown
@@ -136,9 +138,9 @@
           io.disconnect();
           ga('event', 'view_item', merge({
             currency: CURRENCY,
-            value: 299,
+            value: 99,
             items: [
-              { item_id: 'rvr_standard',     item_name: 'RVR Standard License', price: 299,   item_category: 'one_time' },
+              { item_id: 'rvr_standard',     item_name: 'RVR Standard License', price: 99,    item_category: 'one_time' },
               { item_id: 'rvr_perpetual',    item_name: 'RVR Perpetual License', price: 0,     item_category: 'enterprise' }
             ]
           }, attribution()));
