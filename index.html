@@ -353,32 +353,73 @@
         <div id="site-nav" data-logo-path="/assets/logo.png"></div>
         <script src="/assets/js/nav.js?v=5"></script>
 
-        <!-- Hero: compact title, the 3D viewport is the hero -->
+        <!-- Hero: compact title, the comparison slider is the hero -->
         <div class="pt-20 sm:pt-24 pb-3">
           <div class="text-center px-4">
             <h1 class="text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight">
               <span class="bg-gradient-to-r from-blue-400 to-indigo-400 bg-clip-text text-transparent">Runtime Video Recorder</span>
               <span class="text-white"> records video inside your shipped Unreal app.</span>
             </h1>
-            <p class="mt-2 text-sm sm:text-base text-gray-400">Any camera. Any render target. Any platform. Orange frames are what RVR records, live.</p>
+            <p class="mt-2 text-sm sm:text-base text-gray-400">Any camera. Any render target. Any platform. Drag the slider to compare a CineCamera with the MP4 it recorded.</p>
           </div>
         </div>
       </div>
 
-      <!-- Capture viewport: the product, as an Unreal editor window -->
-      <section id="capture-graph" class="pb-10 scroll-mt-20">
-        <div class="mx-auto max-w-[1680px] px-2 sm:px-4 lg:px-6">
-          <div class="cg-stage"></div>
+      <!-- CineCamera vs RVR recording: drag to compare. Real frames, see assets/js/cinecam-compare.js -->
+      <section id="cinecam-compare" class="pb-10 scroll-mt-20">
+        <div class="mx-auto max-w-6xl px-2 sm:px-4 lg:px-6">
+          <div class="cg-editor">
+            <div class="cg-bar">
+              <div class="cg-brand"><img src="/assets/logo.png" alt="" width="22" height="22"><span>RVR</span></div>
+              <div class="cg-tabs" role="tablist" aria-label="CineCamera shots">
+                <button type="button" class="cg-tab active" role="tab" id="cc-tab-hero" aria-controls="cc-shot-hero" aria-selected="true" data-shot="hero">55 mm, f/1.2</button>
+                <button type="button" class="cg-tab" role="tab" id="cc-tab-detail" aria-controls="cc-shot-detail" aria-selected="false" data-shot="detail" tabindex="-1">85 mm, f/1.4</button>
+                <button type="button" class="cg-tab" role="tab" id="cc-tab-rear" aria-controls="cc-shot-rear" aria-selected="false" data-shot="rear" tabindex="-1">50 mm, f/1.4</button>
+              </div>
+              <div class="cg-buy">
+                <a class="cg-demo" href="https://youtu.be/dmlnrD67Wx8" target="_blank" rel="noopener noreferrer"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8zM9.5 15.6V8.4l6.3 3.6z"/></svg>Demo</a>
+                <a class="cg-incl" href="#licensing">What&rsquo;s included</a>
+                <a class="cg-play" href="https://buy.stripe.com/dRmbJ2a7Q5CP7LT1kLdIA0h" data-cta-position="viewport"><svg width="13" height="13" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 1l9 5-9 5z" fill="currentColor"/></svg>Buy for $99</a>
+              </div>
+            </div>
+            <div class="cc-view">
+              <div class="cc-shot" role="tabpanel" id="cc-shot-hero" aria-labelledby="cc-tab-hero">
+                <img class="cc-cam" src="/assets/cinecam/hero-cinecam-960.webp" srcset="/assets/cinecam/hero-cinecam-960.webp 960w, /assets/cinecam/hero-cinecam-1920.webp 1920w" sizes="(min-width:1200px) 1104px, 94vw" width="1920" height="1080" alt="A concept car on a rooftop at golden hour, three-quarter view, seen through the CineCamera viewport" draggable="false" decoding="async" fetchpriority="high">
+                <img class="cc-rvr" src="/assets/cinecam/hero-rvr-960.webp" srcset="/assets/cinecam/hero-rvr-960.webp 960w, /assets/cinecam/hero-rvr-1920.webp 1920w" sizes="(min-width:1200px) 1104px, 94vw" width="1920" height="1080" alt="The same shot, a frame from the MP4 recorded by RVR" draggable="false" decoding="async" fetchpriority="high">
+              </div>
+              <div class="cc-shot" role="tabpanel" id="cc-shot-detail" aria-labelledby="cc-tab-detail" hidden>
+                <img class="cc-cam" src="/assets/cinecam/detail-cinecam-960.webp" srcset="/assets/cinecam/detail-cinecam-960.webp 960w, /assets/cinecam/detail-cinecam-1920.webp 1920w" sizes="(min-width:1200px) 1104px, 94vw" width="1920" height="1080" alt="Close-up of the front wheel of the concept car, seen through the CineCamera viewport" draggable="false" decoding="async" loading="lazy">
+                <img class="cc-rvr" src="/assets/cinecam/detail-rvr-960.webp" srcset="/assets/cinecam/detail-rvr-960.webp 960w, /assets/cinecam/detail-rvr-1920.webp 1920w" sizes="(min-width:1200px) 1104px, 94vw" width="1920" height="1080" alt="The same shot, a frame from the MP4 recorded by RVR" draggable="false" decoding="async" loading="lazy">
+              </div>
+              <div class="cc-shot" role="tabpanel" id="cc-shot-rear" aria-labelledby="cc-tab-rear" hidden>
+                <img class="cc-cam" src="/assets/cinecam/rear-cinecam-960.webp" srcset="/assets/cinecam/rear-cinecam-960.webp 960w, /assets/cinecam/rear-cinecam-1920.webp 1920w" sizes="(min-width:1200px) 1104px, 94vw" width="1920" height="1080" alt="Rear three-quarter view of the concept car with a city skyline, seen through the CineCamera viewport" draggable="false" decoding="async" loading="lazy">
+                <img class="cc-rvr" src="/assets/cinecam/rear-rvr-960.webp" srcset="/assets/cinecam/rear-rvr-960.webp 960w, /assets/cinecam/rear-rvr-1920.webp 1920w" sizes="(min-width:1200px) 1104px, 94vw" width="1920" height="1080" alt="The same shot, a frame from the MP4 recorded by RVR" draggable="false" decoding="async" loading="lazy">
+              </div>
+              <input class="cc-range" type="range" min="0" max="100" step="0.1" value="50" aria-label="Compare the CineCamera viewport with the RVR recording">
+              <div class="cc-line" aria-hidden="true"><span class="cc-knob"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m8 7-5 5 5 5M16 7l5 5-5 5"/></svg></span></div>
+              <span class="cc-tag cc-tag-l">CineCamera viewport</span>
+              <span class="cc-tag cc-tag-r"><span class="cc-dot"></span>RVR recording</span>
+            </div>
+          </div>
+          <div class="cg-caption">
+            <div>
+              <h3>Your CineCamera&rsquo;s lens, focus and depth of field, in the MP4</h3>
+              <p>Left: the CineCamera viewport. Right: an unedited frame from the video RVR recorded, 1920 x 1080, decoded at full color range. Unreal Engine 5.8, running in real time.</p>
+            </div>
+            <div class="cg-actions">
+              <button type="button" class="cg-codebtn" aria-expanded="false">Show C++</button>
+              <a class="cg-doclink" href="/docs/products/runtime-video-recorder/quick-start">Quick start &rarr;</a>
+            </div>
+          </div>
+          <pre class="cg-code" hidden><code>Recorder-&gt;StartRecordingCineCamera(CineCamera, TEXT("%auto%"),
+    /*TargetFPS*/ 30, /*Width*/ 1920, /*Height*/ 1080);
+
+Recorder-&gt;StopRecording_NativeAPI();</code></pre>
         </div>
       </section>
       <style>
         .cg-tabs{display:flex;flex-wrap:wrap;justify-content:center;gap:.5rem;margin-bottom:1rem}
         .cg-tabs .cg-tab{position:relative;overflow:hidden;display:inline-flex;align-items:center;gap:.5rem;padding:.5rem 1rem .5rem .8rem;border-radius:12px;border:1px solid #374151;background:#111827;color:#d1d5db;font-size:.875rem;font-weight:500;transition:all .15s}
-        .cg-tabico{flex-shrink:0;color:#9ca3af;transition:color .15s}
-        .cg-tabs .cg-tab:hover .cg-tabico,.cg-tabs .cg-tab.active .cg-tabico{color:#fff}
-        .cg-tabbar{position:absolute;left:0;bottom:0;height:3px;width:100%;background:#c7d2fe;transform:scaleX(0);transform-origin:left;opacity:0}
-        .cg-auto .cg-tab.active .cg-tabbar{opacity:.9;animation:cgtab 7s linear forwards}
-        @keyframes cgtab{to{transform:scaleX(1)}}
         @media(max-width:640px){.cg-tabs .cg-tab{padding:.45rem .7rem;font-size:.8rem}}
         .cg-tabs .cg-tab:hover{border-color:#6366f1;color:#fff}
         .cg-tabs .cg-tab.active{background:#4f46e5;border-color:#6366f1;color:#fff}
@@ -403,78 +444,6 @@
         @keyframes cgplay{50%{box-shadow:0 0 0 1px rgba(255,255,255,.08) inset,0 0 34px rgba(47,179,79,.75)}}
         @media(prefers-reduced-motion:reduce){.cg-play{animation:none}}
         @media(max-width:760px){.cg-bar{flex-wrap:wrap;row-gap:.35rem}.cg-bar .cg-tabs{order:3;flex:0 0 100%}.cg-buy{margin-left:auto}.cg-demo{padding:.42rem .55rem;font-size:0;gap:0}.cg-demo svg{width:15px;height:15px}.cg-play{padding:.45rem .8rem;font-size:.85rem}}
-        .cg-vp{position:relative;height:clamp(520px,calc(100vh - 210px),940px);overflow:hidden;background:linear-gradient(#3e5f8c,#c3d0dc 60%,#7d7f83 60%)}
-        .cg-showbtn{pointer-events:auto;padding:3px 9px;border-radius:4px;background:rgba(20,21,24,.82);border:1px solid rgba(0,0,0,.6);color:#fff;font-size:12px;line-height:18px;font-family:"Segoe UI",system-ui,sans-serif}
-        .cg-showbtn:hover,.cg-showbtn[aria-expanded=true]{background:#3b3f47}
-        .cg-showmenu{pointer-events:auto;position:absolute;top:28px;left:150px;min-width:200px;padding:6px;border-radius:6px;background:#1f2125;border:1px solid #000;box-shadow:0 12px 30px rgba(0,0,0,.6);font-family:"Segoe UI",system-ui,sans-serif}
-        .cg-showmenu p{padding:2px 8px 6px;font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:#8b93a1}
-        .cg-showmenu label{display:flex;align-items:center;gap:8px;padding:5px 8px;border-radius:4px;font-size:13px;color:#e5e7eb;cursor:pointer}
-        .cg-showmenu label:hover{background:#2f3238}
-        .cg-showmenu input{accent-color:#f5a623}
-        .cg-card{position:absolute;z-index:3;padding:.55rem .7rem;border-radius:7px;background:rgba(14,15,17,.86);border:1px solid #000;box-shadow:0 8px 24px rgba(0,0,0,.45);backdrop-filter:blur(4px);color:#e5e7eb;font-family:"Segoe UI",system-ui,sans-serif}
-        .cg-cardhead{font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:#a5b4fc;font-weight:700;margin-bottom:.3rem}
-        .cg-specs{left:12px;top:46px;max-width:330px}
-        .cg-spec{font-size:12px;color:#d1d5db;line-height:1.5}
-        .cg-encs{display:flex;flex-wrap:wrap;gap:4px;margin-top:.45rem}
-        .cg-specs .cg-encchip{font-size:11px;padding:.12rem .45rem}
-        .cg-specs .cg-encchip em{font-size:10px}
-        .cg-customers{right:12px;bottom:12px}
-        .cg-logos{display:flex;gap:6px}
-        .cg-logos span{display:flex;align-items:center;justify-content:center;height:30px;padding:0 8px;border-radius:4px;background:linear-gradient(135deg,#f8f9fa,#e9ecef)}
-        .cg-logos img{height:20px;width:auto}
-        .cg-hide-node .cg-nodehost,.cg-hide-specs .cg-specs,.cg-hide-customers .cg-customers,.cg-hide-frames .cg-pips{display:none}
-        @media(max-width:760px){.cg-specs,.cg-customers{display:none}}
-        .cg-3d{position:absolute;inset:0;cursor:grab}
-        .cg-3d:active{cursor:grabbing}
-        .cg-3d canvas{display:block}
-        .cg-tb{position:absolute;top:10px;display:flex;gap:4px;z-index:3;pointer-events:none}
-        .cg-tb-l{left:10px}.cg-tb-r{right:10px}
-        .cg-tb span{padding:3px 9px;border-radius:4px;background:rgba(20,21,24,.82);border:1px solid rgba(0,0,0,.6);color:#d4d4d8;font-size:12px;font-family:"Segoe UI",system-ui,sans-serif;line-height:18px}
-        .cg-tb .cg-ico{color:#fff}
-        .cg-tb-r span{color:#9ca3af}
-        .cg-axis{position:absolute;left:8px;bottom:8px;z-index:3;pointer-events:none}
-        .cg-status{position:absolute;left:66px;bottom:12px;z-index:3;display:flex;gap:10px;align-items:center;pointer-events:none;font:12px ui-monospace,Consolas,monospace;color:rgba(255,255,255,.85);text-shadow:0 1px 2px #000}
-        .cg-hint{padding:2px 8px;border-radius:4px;background:rgba(0,0,0,.45);transition:opacity .4s}
-        .cg-touched .cg-hint{opacity:0}
-        .cg-pips{position:absolute;inset:0;z-index:2;pointer-events:none}
-        .pip{position:absolute;outline:2px solid #f5a623;outline-offset:0;box-shadow:0 10px 30px rgba(0,0,0,.55);border-radius:2px}
-        .pip-label{position:absolute;left:0;top:-22px;display:flex;align-items:center;gap:6px;padding:1px 8px;border-radius:3px 3px 0 0;background:#f5a623;color:#111;font:600 11px/20px "Segoe UI",system-ui,sans-serif;white-space:nowrap}
-        .pip-rec{width:8px;height:8px;border-radius:50%;background:#dc2626;animation:cgblink 1s steps(2,start) infinite}
-        @keyframes cgblink{to{visibility:hidden}}
-        .pip-res{position:absolute;right:4px;bottom:4px;padding:0 6px;border-radius:3px;background:rgba(0,0,0,.6);color:#fff;font:10px/16px ui-monospace,Consolas,monospace}
-        .pip-cross{position:absolute;left:50%;top:50%;width:18px;height:18px;margin:-9px 0 0 -9px;background:linear-gradient(#fff,#fff) center/2px 100% no-repeat,linear-gradient(#fff,#fff) center/100% 2px no-repeat;opacity:.75}
-        .pip-buf{position:absolute;left:8px;right:8px;bottom:24px}
-        .pip-buf span{display:block;font:9px ui-monospace,Consolas,monospace;color:#e0e7ff;text-shadow:0 1px 2px #000;margin-bottom:2px}
-        .pip-buf i{display:block;height:5px;border-radius:3px;background:linear-gradient(90deg,#818cf8,#c084fc,#f472b6);animation:cgbuf 3s ease-in-out infinite alternate;transform-origin:left}
-        @keyframes cgbuf{from{transform:scaleX(.7)}to{transform:scaleX(1)}}
-        .pip-thirds{position:absolute;inset:0;background:linear-gradient(90deg,transparent 33.2%,rgba(255,255,255,.35) 33.3%,transparent 33.5%,transparent 66.5%,rgba(255,255,255,.35) 66.6%,transparent 66.8%),linear-gradient(transparent 33.2%,rgba(255,255,255,.35) 33.3%,transparent 33.5%,transparent 66.5%,rgba(255,255,255,.35) 66.6%,transparent 66.8%)}
-        .pip-tag{position:absolute;right:4px;top:4px;padding:0 6px;border-radius:3px;background:rgba(0,0,0,.6);color:#fff;font:10px/16px ui-monospace,Consolas,monospace}
-        .pip-lb{position:absolute;left:0;right:0;height:9%;background:#000}.pip-lb-t{top:0}.pip-lb-b{bottom:0}
-        .pip-p{border-radius:14px;outline-offset:3px}
-        .pip-phone{position:absolute;inset:-6px;border:6px solid #0b0c0e;border-radius:18px}
-        .cg-nodehost{position:absolute;left:14px;bottom:44px;z-index:3;width:min(330px,40%)}
-        @media(max-width:760px){.cg-nodehost,.cg-tb-r,.cg-status .cg-lvl{display:none}.cg-vp{height:440px}}
-        .cg-node{background:rgba(14,15,17,.9);border:1px solid #000;border-radius:7px;box-shadow:0 8px 24px rgba(0,0,0,.5);font-size:.7rem;color:#e5e7eb;overflow:hidden;backdrop-filter:blur(4px)}
-        .cg-head{display:flex;align-items:center;gap:.45rem;padding:.35rem .6rem;font-weight:600;color:#fff;flex-wrap:wrap}
-        .cg-head-fn{background:linear-gradient(90deg,#2f5f99,#1b3556)}
-        .cg-f{font-family:Georgia,serif;font-style:italic;font-weight:700;color:#93c5fd}
-        .cg-target{flex-basis:100%;font-size:.62rem;font-weight:400;color:#bcd0ea;margin-left:1.05rem}
-        .cg-body{padding:.35rem .6rem .45rem}
-        .cg-row{display:flex;align-items:center;gap:.4rem;min-height:17px}
-        .cg-wrap{flex-wrap:wrap;padding-bottom:2px}.cg-wrap .cg-val{margin-left:16px;max-width:none}
-        .cg-pin{flex-shrink:0}
-        .cg-pinname{color:#d1d5db;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
-        .cg-val{margin-left:auto;flex-shrink:0;padding:0 .35rem;border-radius:3px;background:#2b2e34;border:1px solid #3d424a;color:#f3f4f6;font-family:ui-monospace,monospace;font-size:.66rem;max-width:11rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-        .cg-check{margin-left:auto;width:13px;height:13px;border-radius:3px;border:1px solid #5b616b;background:#1f2227;display:inline-flex;align-items:center;justify-content:center;font-size:.6rem;color:#fff}
-        .cg-check.on{background:#2563eb;border-color:#3b82f6}
-        .cg-enc{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem;margin-top:.9rem;font-size:.78rem;color:#9ca3af}
-        .cg-enc-label{color:#9ca3af}
-        .cg-encchip{display:inline-flex;align-items:center;gap:.4rem;padding:.2rem .6rem;border-radius:999px;border:1px solid #2d3139;background:#111318;color:#6b7280}
-        .cg-encchip em{font-style:normal;font-family:ui-monospace,monospace;font-size:.68rem;color:#6b7280}
-        .cg-encchip.on{color:#e5e7eb;border-color:#3f4652}.cg-encchip.on em{color:#9ca3af}
-        .cg-led{width:7px;height:7px;border-radius:50%;background:#4b5563}
-        .cg-encchip.on .cg-led{background:#22c55e;box-shadow:0 0 6px #22c55e}
-        .cg-enc-note{color:#6b7280}
         .cg-caption{display:flex;flex-direction:column;gap:1rem;margin-top:1.1rem}
         @media(min-width:768px){.cg-caption{flex-direction:row;justify-content:space-between;align-items:flex-start}}
         .cg-caption h3{color:#fff;font-size:1.2rem;font-weight:700;margin-bottom:.3rem}
@@ -486,20 +455,33 @@
         .cg-doclink{font-size:.85rem;color:#818cf8;white-space:nowrap}
         .cg-doclink:hover{color:#a5b4fc}
         .cg-code{margin-top:1rem;padding:1rem 1.1rem;border-radius:10px;background:#0d1117;border:1px solid #30363d;color:#d1d5db;font-size:.78rem;line-height:1.55;overflow-x:auto}
+        /* CineCamera comparison slider */
+        .cc-view{--x:50%;position:relative;aspect-ratio:16/9;overflow:hidden;background:#0b0c0e}
+        .cc-shot[hidden]{display:none}
+        .cc-shot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;user-select:none}
+        .cc-shot .cc-rvr{clip-path:inset(0 0 0 var(--x))}
+        .cc-range{-webkit-appearance:none;appearance:none;position:absolute;inset:0;z-index:4;width:100%;height:100%;margin:0;padding:0;background:transparent;opacity:0;cursor:ew-resize;touch-action:pan-y}
+        .cc-range::-webkit-slider-thumb{-webkit-appearance:none;width:2px;height:100%}
+        .cc-range::-moz-range-thumb{width:2px;height:100%;border:0}
+        .cc-line{position:absolute;top:0;bottom:0;left:var(--x);z-index:3;width:2px;margin-left:-1px;background:#fff;box-shadow:0 0 12px rgba(0,0,0,.5);pointer-events:none}
+        .cc-knob{position:absolute;left:50%;top:50%;width:44px;height:44px;margin:-22px 0 0 -22px;display:flex;align-items:center;justify-content:center;border-radius:50%;background:#fff;color:#111827;box-shadow:0 4px 18px rgba(0,0,0,.45)}
+        .cc-range:focus-visible~.cc-line .cc-knob{outline:3px solid #818cf8;outline-offset:3px}
+        .cc-tag{position:absolute;bottom:12px;z-index:3;display:flex;align-items:center;gap:7px;padding:.3rem .65rem;border-radius:6px;background:rgba(14,15,17,.82);color:#fff;font-size:.8rem;font-weight:600;pointer-events:none}
+        .cc-tag-l{left:12px}.cc-tag-r{right:12px}
+        .cc-dot{width:8px;height:8px;border-radius:50%;background:#ef4444}
+        @media(max-width:520px){.cc-tag{bottom:8px;font-size:.7rem;padding:.2rem .5rem}.cc-tag-l{left:8px}.cc-tag-r{right:8px}.cc-knob{width:36px;height:36px;margin:-18px 0 0 -18px}}
       </style>
-      <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
-      <script src="/assets/js/capture-graph.js?v=10" defer></script>
-      <script type="module" src="/assets/js/capture-viewport.js?v=4"></script>
+      <script src="/assets/js/cinecam-compare.js?v=1" defer></script>
 
-      <!-- Use-case tiles + customers (below the product viewport) -->
+      <!-- Use-case tiles + customers (below the comparison) -->
       <div class="mx-auto max-w-6xl px-6 lg:px-8 text-center pb-10">
             <!-- Three use-case tiles -->
             <div class="grid sm:grid-cols-3 gap-3 max-w-4xl mx-auto mb-8 text-left">
-              <a href="#capture-graph" data-cg-tab="gameplay" class="hero-tile group block rounded-xl border border-gray-700/60 bg-gray-800/40 p-4 hover:border-indigo-400/60 hover:bg-gray-800/70 transition-colors">
+              <a href="/docs/products/runtime-video-recorder/how-to/instant-replay" class="hero-tile group block rounded-xl border border-gray-700/60 bg-gray-800/40 p-4 hover:border-indigo-400/60 hover:bg-gray-800/70 transition-colors">
                 <p class="text-xs font-semibold uppercase tracking-wider text-indigo-300 mb-1">In-game clips &amp; replay</p>
                 <p class="text-sm text-gray-300">Players press a button and keep the last 30 seconds. Saved as MP4.</p>
               </a>
-              <a href="#capture-graph" data-cg-tab="ar" class="hero-tile group block rounded-xl border border-gray-700/60 bg-gray-800/40 p-4 hover:border-indigo-400/60 hover:bg-gray-800/70 transition-colors">
+              <a href="/docs/products/runtime-video-recorder/how-to/photo-mode" class="hero-tile group block rounded-xl border border-gray-700/60 bg-gray-800/40 p-4 hover:border-indigo-400/60 hover:bg-gray-800/70 transition-colors">
                 <p class="text-xs font-semibold uppercase tracking-wider text-indigo-300 mb-1">VR &amp; mobile</p>
                 <p class="text-sm text-gray-300">Hardware encoding on Quest, Android and iOS. Runs on the device, offline.</p>
               </a>
@@ -550,6 +532,63 @@
               </div>
             </div>
       </div>
+
+      <!-- Self-directing camera clip. Synced log: assets/js/autocam.js -->
+      <section id="autocam" class="pb-12 scroll-mt-20" aria-labelledby="autocam-title">
+        <div class="mx-auto max-w-6xl px-2 sm:px-4 lg:px-6">
+          <div class="cg-editor ac-grid">
+            <div class="ac-view">
+              <video muted loop playsinline preload="none" width="1280" height="720" poster="/assets/autocam/dogfight-poster.webp" aria-label="Dogfight between jets in Unreal Engine, filmed by a scripted camera and recorded with RVR"></video>
+              <span class="cc-tag cc-tag-r"><span class="cc-dot"></span>RVR recording</span>
+              <button type="button" class="ac-toggle" aria-label="Play video"><svg width="16" height="16" viewBox="0 0 12 12" fill="currentColor" aria-hidden="true"><path class="ac-i-play" d="M2 1l9 5-9 5z"/><path class="ac-i-pause" d="M2 1h3v10H2zM7 1h3v10H7z"/></svg></button>
+            </div>
+            <div class="ac-side">
+              <p class="ac-head">Camera decisions</p>
+              <ol class="ac-log">
+                <li data-t="0"><b>No action</b><span>Fly alongside Jet 9</span></li>
+                <li data-t="1.28"><b>Jet 25 opens fire at 75 m</b><span>Move in behind the shooter</span></li>
+                <li data-t="3.26"><b>Explosion, 17 jets nearby</b><span>Cut to an outside angle</span></li>
+                <li data-t="5.8"><b>Jet 8 opens fire at 190 m</b><span>Follow the shooter</span></li>
+                <li data-t="8.3"><b>Jet 27 opens fire at 106 m</b><span>Follow the shooter</span></li>
+                <li data-t="10.1"><b>Jet 19 launches a missile</b><span>Chase the missile</span></li>
+                <li data-t="14.1"><b>No new action</b><span>Fly alongside Jet 19</span></li>
+              </ol>
+            </div>
+          </div>
+          <div class="cg-caption">
+            <div>
+              <h3 id="autocam-title">No camera operator. RVR recorded it.</h3>
+              <p>A script watches the battle, chooses each shot and flies the CineCamera. RVR saves what it sees to MP4. Highlights from one 45-second take in Unreal Engine 5.8. The camera script is a demo and isn&rsquo;t included in the plugin.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+      <style>
+        .ac-grid{display:grid;grid-template-columns:minmax(0,1fr) 270px}
+        .ac-view{position:relative;aspect-ratio:16/9;background:#0b0c0e}
+        .ac-view video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+        .ac-toggle{position:absolute;left:12px;bottom:12px;z-index:3;width:40px;height:40px;display:flex;align-items:center;justify-content:center;border-radius:50%;background:rgba(14,15,17,.82);color:#fff}
+        .ac-toggle:hover{background:#33363d}
+        .ac-toggle:focus-visible{outline:3px solid #818cf8;outline-offset:2px}
+        .ac-toggle .ac-i-pause,.ac-view.playing .ac-i-play{display:none}
+        .ac-view.playing .ac-i-pause{display:inline}
+        .ac-side{padding:.9rem .8rem;border-left:1px solid #000;background:#1b1c20;text-align:left}
+        .ac-head{color:#c4c7cc;font-size:.82rem;font-weight:600;margin:0 .6rem .5rem}
+        .ac-log li{padding:.42rem .6rem;border-radius:6px;font-size:.8rem;line-height:1.35;color:#9ca3af;transition:background .15s,color .15s}
+        .ac-log b,.ac-log span{display:block}
+        .ac-log b{font-weight:600;color:#c4c7cc}
+        .ac-log li.on{background:#4f46e5;color:#e0e7ff}
+        .ac-log li.on b{color:#fff}
+        @media(max-width:900px){
+          .ac-grid{grid-template-columns:minmax(0,1fr)}
+          .ac-side{border-left:0;border-top:1px solid #000;padding:.6rem}
+          .ac-log{display:grid}
+          .ac-log li{grid-area:1/1;visibility:hidden}
+          .ac-log li.on{visibility:visible}
+        }
+        @media(prefers-reduced-motion:reduce){.ac-log li{transition:none}}
+      </style>
+      <script src="/assets/js/autocam.js?v=1" defer></script>
 
       <!-- Licensing Section -->
       <div id="licensing" class="scroll-mt-20 py-10 border-t border-gray-800">
