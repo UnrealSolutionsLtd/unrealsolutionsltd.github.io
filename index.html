@@ -533,38 +533,25 @@ Recorder-&gt;StopRecording_NativeAPI();</code></pre>
             </div>
       </div>
 
-      <!-- Self-directing camera clip. Synced log: assets/js/autocam.js -->
+      <!-- Dogfight clip recorded with RVR, see assets/js/autocam.js -->
       <section id="autocam" class="pb-12 scroll-mt-20" aria-labelledby="autocam-title">
         <div class="mx-auto max-w-6xl px-2 sm:px-4 lg:px-6">
-          <div class="cg-editor ac-grid">
+          <div class="cg-editor">
             <div class="ac-view">
-              <video muted loop playsinline preload="none" width="1280" height="720" poster="/assets/autocam/dogfight-poster.webp" aria-label="Dogfight between jets in Unreal Engine, filmed by a scripted camera and recorded with RVR"></video>
+              <video muted loop playsinline preload="none" width="1280" height="720" poster="/assets/autocam/dogfight-poster.webp" aria-label="Dogfight between jets in Unreal Engine, recorded with RVR"></video>
               <span class="cc-tag cc-tag-r"><span class="cc-dot"></span>RVR recording</span>
               <button type="button" class="ac-toggle" aria-label="Play video"><svg width="16" height="16" viewBox="0 0 12 12" fill="currentColor" aria-hidden="true"><path class="ac-i-play" d="M2 1l9 5-9 5z"/><path class="ac-i-pause" d="M2 1h3v10H2zM7 1h3v10H7z"/></svg></button>
-            </div>
-            <div class="ac-side">
-              <p class="ac-head">Camera decisions</p>
-              <ol class="ac-log">
-                <li data-t="0"><b>No action</b><span>Fly alongside Jet 9</span></li>
-                <li data-t="1.28"><b>Jet 25 opens fire at 75 m</b><span>Move in behind the shooter</span></li>
-                <li data-t="3.26"><b>Explosion, 17 jets nearby</b><span>Cut to an outside angle</span></li>
-                <li data-t="5.8"><b>Jet 8 opens fire at 190 m</b><span>Follow the shooter</span></li>
-                <li data-t="8.3"><b>Jet 27 opens fire at 106 m</b><span>Follow the shooter</span></li>
-                <li data-t="10.1"><b>Jet 19 launches a missile</b><span>Chase the missile</span></li>
-                <li data-t="14.1"><b>No new action</b><span>Fly alongside Jet 19</span></li>
-              </ol>
             </div>
           </div>
           <div class="cg-caption">
             <div>
-              <h3 id="autocam-title">No camera operator. RVR recorded it.</h3>
-              <p>A script watches the battle, chooses each shot and flies the CineCamera. RVR saves what it sees to MP4. Highlights from one 45-second take in Unreal Engine 5.8. The camera script is a demo and isn&rsquo;t included in the plugin.</p>
+              <h3 id="autocam-title">A 30-jet dogfight, recorded with RVR</h3>
+              <p>Gunfire, missiles and explosions, saved straight to a 1080p, 60 FPS MP4 from inside Unreal Engine 5.8. Compressed here for the web.</p>
             </div>
           </div>
         </div>
       </section>
       <style>
-        .ac-grid{display:grid;grid-template-columns:minmax(0,1fr) 270px}
         .ac-view{position:relative;aspect-ratio:16/9;background:#0b0c0e}
         .ac-view video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
         .ac-toggle{position:absolute;left:12px;bottom:12px;z-index:3;width:40px;height:40px;display:flex;align-items:center;justify-content:center;border-radius:50%;background:rgba(14,15,17,.82);color:#fff}
@@ -572,23 +559,8 @@ Recorder-&gt;StopRecording_NativeAPI();</code></pre>
         .ac-toggle:focus-visible{outline:3px solid #818cf8;outline-offset:2px}
         .ac-toggle .ac-i-pause,.ac-view.playing .ac-i-play{display:none}
         .ac-view.playing .ac-i-pause{display:inline}
-        .ac-side{padding:.9rem .8rem;border-left:1px solid #000;background:#1b1c20;text-align:left}
-        .ac-head{color:#c4c7cc;font-size:.82rem;font-weight:600;margin:0 .6rem .5rem}
-        .ac-log li{padding:.42rem .6rem;border-radius:6px;font-size:.8rem;line-height:1.35;color:#9ca3af;transition:background .15s,color .15s}
-        .ac-log b,.ac-log span{display:block}
-        .ac-log b{font-weight:600;color:#c4c7cc}
-        .ac-log li.on{background:#4f46e5;color:#e0e7ff}
-        .ac-log li.on b{color:#fff}
-        @media(max-width:1100px){
-          .ac-grid{grid-template-columns:minmax(0,1fr)}
-          .ac-side{border-left:0;border-top:1px solid #000;padding:.6rem}
-          .ac-log{display:grid}
-          .ac-log li{grid-area:1/1;visibility:hidden}
-          .ac-log li.on{visibility:visible}
-        }
-        @media(prefers-reduced-motion:reduce){.ac-log li{transition:none}}
       </style>
-      <script src="/assets/js/autocam.js?v=1" defer></script>
+      <script src="/assets/js/autocam.js?v=2" defer></script>
 
       <!-- Licensing Section -->
       <div id="licensing" class="scroll-mt-20 py-10 border-t border-gray-800">

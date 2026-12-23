@@ -1,4 +1,4 @@
-/* Self-directing camera clip on the landing page: plays while on screen, highlights the matching decision. */
+/* Dogfight clip on the landing page: loads and plays only while on screen. */
 (function () {
   'use strict';
 
@@ -8,20 +8,8 @@
   var view = root.querySelector('.ac-view');
   var video = root.querySelector('video');
   var button = root.querySelector('.ac-toggle');
-  var items = Array.prototype.slice.call(root.querySelectorAll('.ac-log li'));
-  var times = items.map(function (li) { return parseFloat(li.dataset.t); });
   var wanted = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var visible = false;
-  var active = -1;
-
-  function highlight() {
-    var i = times.length - 1;
-    while (i > 0 && video.currentTime < times[i]) i--;
-    if (i === active) return;
-    if (active >= 0) items[active].classList.remove('on');
-    items[i].classList.add('on');
-    active = i;
-  }
 
   function sync() {
     if (wanted && visible) {
@@ -40,12 +28,7 @@
     button.setAttribute('aria-label', video.paused ? 'Play video' : 'Pause video');
   }
 
-  function frame() {
-    highlight();
-    if (!video.paused) requestAnimationFrame(frame);
-  }
-
-  video.addEventListener('play', function () { paint(); frame(); });
+  video.addEventListener('play', paint);
   video.addEventListener('pause', paint);
   button.addEventListener('click', function () {
     wanted = video.paused;
@@ -59,5 +42,4 @@
     sync();
   }, { threshold: 0.35 }).observe(view);
 
-  highlight();
 })();
